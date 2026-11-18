@@ -1,21 +1,38 @@
-{{ p_introduction_what }}
+{{ instruction_p_what }}
 
-{{ p_status }}
+### {{ instruction_h3_start }}
 
-### {{ h3_usage }}
+{{ placeholder_instruction_start_steps }}
 
-{{ placeholder_usage_steps }}
+### {{ instruction_h3_features }}
 
-### {{ h3_compatibility }}
+{{ placeholder_instruction_features }}
 
-{{ placeholder_compatibility_points }}
+### {{ instruction_h3_script }}
 
-### {{ h3_faq }}
+{{ instruction_p_script }}
 
-{{ placeholder_faq_items }}
+```js
+'ui';
 
-### {{ h3_security }}
+let count = compose.state(0);
+compose.mount(function () {
+    return compose.Column({padding: 16},
+        compose.Text({key: 'count', text: 'Count: ' + count.value}),
+        compose.Button({key: 'increment', onClick: function () {
+            count.value++;
+        }}, 'Increment'));
+});
+```
 
-{{ placeholder_security_points }}
+{{ placeholder_instruction_script_notes }}
 
-{{ p_instruction_more }}
+### {{ instruction_h3_requirements }}
+
+{{ placeholder_instruction_requirements }}
+
+### {{ instruction_h3_faq }}
+
+{{ placeholder_instruction_faq }}
+
+{{ instruction_p_more }}

@@ -1,59 +1,70 @@
-3-Block Compose is a user interface rendering plugin for AutoJs6. Scripts declare interfaces through the host-provided `compose` / `$compose` entry, and the plugin renders them inside the host process with Jetpack Compose and Material 3. The current preview supports both `"ui";` activity content and floating windows from non-UI scripts.
+3-Block Compose lets AutoJs6 scripts use Jetpack Compose and Material 3 interfaces: a script declares the interface through `compose`, and the plugin renders it as a UI mode page, a floating window or a dialog. The plugin also includes a visual designer and a component gallery, opened from its launcher icon.
 
-2.0.0 is the current public release (GitHub Release, listed in the official plugin index) and aligns with the official release of AutoJs6 6.8.0: the plugin works the same as 1.9.0, and the notes and documentation now name AutoJs6 versions. It requires AutoJs6 6.8.0 or later; the editor menu entry "Open in 3-Block Compose designer", the layout preview and interactive preview of UI (XML) projects, running and importing folder projects, and the layout preview panel inside the AutoJs6 editor are all part of the official AutoJs6 6.8.0 release. Test builds made before the official 6.8.0 release may lack some of them, and the plugin falls back to what the installed AutoJs6 provides. TSX projects and TSX UI projects in the designer need TypeScript Engine 0.7.0. The plugin delivers UI pages, floating windows, the visual designer (Compose and UI projects), five examples, the API reference, the designer guide page and TypeScript declarations. The verified compatibility and performance scope is recorded in the roadmap. The icons use the maintainer's final artwork.
+### Getting started
 
-### Usage
+1. Make sure this plugin is enabled in the AutoJs6 Plugin Center.
+2. Open 3-Block Compose from its launcher icon and tap the + button "New project", or choose "Import script or zip" from the menu.
+3. Select a node on the canvas or in "Outline", change it on the "Properties" page, and tap "Save" when done.
+4. In the menu of the edit page, choose "Run in AutoJs6" to run the script, or "Open in AutoJs6 editor" to keep writing it.
 
-1. Install AutoJs6 6.8.0 or later (the minimum the plugin accepts is 6.8.0 / 5322)
-2. Install the plugin APK; open 3-Block Compose from the launcher to reach the designer home, create a script project, or open the component gallery and settings from the top bar
-3. Confirm in the AutoJs6 plugin center that 3-Block Compose is recognized and enabled
-4. Use `compose` or `$compose` in scripts; mount activity content with `compose.mount`, or grant the host overlay permission and use `compose.floaty`
-5. The editor menu offers run, open in AutoJs6 editor, import into AutoJs6 scripts, copy and export; choosing 3-Block Compose from the AutoJs6 editor menu (needs AutoJs6 6.8.0 or later) or from a file manager edits the script file directly
+### Main features
 
-### Compatibility
+- **Material 3 components**: text, buttons, input fields, lists, navigation, menus, date pickers and more, with state, events and modifier chains.
+- **Several hosts**: `compose.mount` shows a UI mode page, `compose.floaty` creates a floating window, `compose.dialog` shows a dialog, and `compose.attach` embeds into an XML layout.
+- **Visual designer**: edits JavaScript, TSX and "UI (XML)" projects, with a canvas and the "Outline", "Properties", "State" and "Console" pages, and shows "Validation" results as you edit.
+- **Interactive preview**: with "Interact" on, a JavaScript project runs in a restricted sandbox inside the plugin; a "UI (XML)" project is really run by AutoJs6 after a confirmation the first time.
+- **Component gallery**: "Component gallery" shows the preview and script of components by category, with "Copy script" and "Run in AutoJs6".
+- **Editor integration**: "Open in 3-Block Compose designer" in the AutoJs6 editor menu edits the current script directly, and the editor loads the changes when you return after saving.
+- **Projects**: import scripts, zip files and folders, use "Export to file", or hand a project to AutoJs6 with "Import into AutoJs6 scripts".
 
-- Minimum AutoJs6 version: 6.8.0 (5322) or later; older hosts flag the plugin as incompatible in the plugin center
-- Android version: 7.0 (API 24) or later
-- Processor architecture: arm64-v8a / armeabi-v7a / x86_64 / x86 (all four built into the single APK, no per-architecture download)
-- Compose version: bundled with the plugin (BOM 2026.09.00), independent of the host's Compose runtime
-- Contract version: 2; host and plugin negotiate the contract version and refuse to load with a clear error when it does not match
-- Packaged apps also require a separately installed compatible 3-Block Compose plugin, with enablement/authorization belonging to that app; compatibility checks the embedded AutoJs6 runtime, not the packaged app's own versionCode
-- View factories run on the main thread before rendering. Invalid replacements preserve the current content; a View cannot belong to two nodes or be taken from another parent. Borrowed Views retain their listeners and caller-owned resources
-- cancelable=false disables back, outside-click and swipe dismissal; explicit close and script exit still release the dialog while preserving existing pages and other sessions
-- This build uses Compose UI contract V2 and requires the matching AutoJs6 6.8.0 / 5322 host; companion TSX support requires TypeScript Engine 0.6.7. New hosts still support existing components in older V1 renderers; extended components require a V2 renderer
-- compose.memo is provided by AutoJs6 6.8.0 / 5323 to reuse render fragments whose dependencies are unchanged; this plugin needs no update, and companion TSX support requires TypeScript Engine 0.6.8
-- Since 1.2.0 the contract classes (org.autojs.plugin.compose.api) are packaged with the plugin for its standalone process; inside AutoJs6 the host supplies the same classes and the plugin copy is shadowed
-- The designer runs in the plugin's own process and does not depend on AutoJs6; running, opening in the AutoJs6 editor and importing into the AutoJs6 script directory need an installed AutoJs6, and the editor menu entry "Open in 3-Block Compose designer" needs AutoJs6 6.8.0 or later
-- TSX projects in the designer need TypeScript Engine 0.7.0 or later (it provides the syntax tree parsing service), and running one lets AutoJs6 compile it through TypeScript Engine; without it, or with an older version, a TSX project opens as read-only source that can be viewed and copied
-- Running the script in the designer's interactive preview needs Android 8.0 (API 26) or later, because the sandbox's JavaScript Date is built on java.time; on older Android a JavaScript project is previewed like a TSX project
-- The layout preview of UI (XML) projects needs AutoJs6 6.8.0 or later (the plugin checks for the preview service, not a version number); from Android 11 (API 30) the canvas embeds the real views AutoJs6 draws, older versions show a bitmap snapshot; without the service a UI project can still be edited and the canvas says why
-- The interactive preview of UI (XML) projects needs AutoJs6 6.8.0 or later and Android 13 (API 33) or later; on Android 13 - 14 input fields in the canvas take no keyboard input, from Android 15 they do; where the conditions are not met the switch is hidden, the row above the canvas says why and "Run in AutoJs6" remains
-- UI projects with layout files (1.8.0): previews that use the project's files (res/ resources, layout files) and running or importing folder projects in AutoJs6 need AutoJs6 6.8.0 or later; on earlier versions the two destinations give way to a note
-- New interactive preview features (1.9.0): dialogs inside the canvas, the back key button, pause and resume, status bar colors and the busy main thread limit need AutoJs6 6.8.0 or later; running TSX UI projects in the interactive preview also needs TypeScript Engine 0.7.0 or later, and without it "Run in AutoJs6" can be used instead
-- From AutoJs6 6.8.0 the editor can preview the layout of ui mode scripts by itself (the "Preview" switch on the toolbar; tapping a widget jumps to its source line), without this plugin; with this plugin 1.2.0 or later installed, the preview panel and the editor's "More" menu offer "Open in 3-Block Compose designer"
+### Using it in scripts
+
+A UI mode script keeps state with `compose.state` and passes a render function to `compose.mount`; the interface updates when the state changes:
+
+```js
+'ui';
+
+let count = compose.state(0);
+compose.mount(function () {
+    return compose.Column({padding: 16},
+        compose.Text({key: 'count', text: 'Count: ' + count.value}),
+        compose.Button({key: 'increment', onClick: function () {
+            count.value++;
+        }}, 'Increment'));
+});
+```
+
+- A non-UI script can create a floating window with `compose.floaty` after AutoJs6 has been granted the floating window permission; without it, the call reports `PERMISSION_REQUIRED` and does not open the permission page.
+- `.tsx` files can describe the interface with TSX tags, which requires the TypeScript Engine plugin; plain `.js` scripts do not need it.
+- In Bun, use `host.compose` after turning on `ui.compose` in the settings page of the Bun Runtime plugin.
+
+### Requirements
+
+- Android 7.0 or later, AutoJs6 6.8.0 or later.
+- TSX projects in the designer require TypeScript Engine 0.7.0 or later; without it they open as read-only source.
+- Running a JavaScript project in the interactive preview requires Android 8.0 or later; the interactive preview of a "UI (XML)" project requires Android 13 or later, and input fields on the canvas receive keyboard input only from Android 15.
+- The designer can edit projects without AutoJs6; running, opening in the AutoJs6 editor and the layout preview require AutoJs6 to be installed.
 
 ### FAQ
 
-- How do gallery examples run? "Run in AutoJs6" hands the script to the installed AutoJs6; the gallery itself only shows previews and code and never executes scripts
-- Can the designer open any script? It interprets only top-level `compose.state` declarations and the single `compose.mount` / `floaty` / `dialog` call; every other statement is kept verbatim. Shapes it cannot map (a root that is not a compose factory, several mount calls, a render function without return) are refused with a line and column. In TSX projects, `compose.X` / `compose:X` tags are editable nodes, other tags and `{}` expressions are kept as written, and XML tags and spread attributes are refused
-- Does the designer run scripts? Only in the interactive preview. While editing it only parses them (JavaScript with the Rhino parser, TSX with the TypeScript Engine parsing service) and previews them with the plugin's own renderer; event handlers do not run and state shows its initial value or a preview value set in the State panel. With Interact on, a JavaScript project's script runs inside the plugin in a restricted sandbox (Android 8.0 or later): it has compose, console, toast and timers only, cannot reach Java / Android classes, files, the network or other AutoJs6 modules, is stopped when one run takes longer than about 3 seconds, and changes only the canvas, never the project. A TSX project (or any project below Android 8.0) does not run its script; controls bound to a state change only its preview value. Really running a script is left to AutoJs6. The canvas of a UI (XML) project is laid out by the AutoJs6 preview service only (it creates and draws the views) without running the project's script; `{{ }}` values come from the script's top-level literal declarations (evaluated in the sandbox) or from overrides in the Bindings panel. From 1.7.0 the interactive preview of a UI (XML) project is different: with the switch on, AutoJs6 runs the whole script for real, exactly like "Run in AutoJs6" (no sandbox limits, side effects really happen, each project asks once before its first run), and only its ui.layout content shows on the canvas; the result still never goes into the project; from 1.9.0, TSX UI projects run this way too (AutoJs6 compiles them with TypeScript Engine first)
-- Why is `compose` missing? The global object is supplied by the matching local host build; installing this plugin APK alone does not add it
-- Do other UI plugins need to be uninstalled? No, 3-Block Compose does not interfere with the existing `ui` module or other plugins
-- What happens when the plugin changes? Updating, uninstalling or disabling it closes active sessions and reports the corresponding error; a compatible, enabled plugin allows a new mount
-- What do floating windows require? Grant overlay permission to the host. Call `window.requestFocus()` before text input; if a HyperOS window is not visible, return to the desktop. Missing permission reports PERMISSION_REQUIRED without opening a permission prompt automatically
-- Can scripts use TSX or arbitrary Compose functions? TSX can use the documented Compose node factories with the matching host and TypeScript Engine. Arbitrary Kotlin Composable functions and user-defined TSX components are not supported
-- Does rotation lose state? The current host handles ordinary orientation changes without replacing the script engine. Actual Activity recreation or destruction closes that engine and its sessions; business state is not automatically restored
-- How do selectors find components? testTag is exposed as the raw ID without a package prefix. id/testTag and desc/contentDescription are distinct; Button text may be a child node, so follow parent() to a clickable ancestor when needed
+**Why calls to `compose` report an error**
 
-### Permissions and Security
+`compose` is provided by AutoJs6 and rendered by this plugin. Calls fail when this plugin is not installed, is turned off or is not compatible with AutoJs6; enable or update this plugin in the Plugin Center and run the script again, or check first with `compose.isAvailable()`.
 
-- Component protection: the Wake Activity and the INFO service are protected by the `org.autojs.permission.PLUGIN` signature permission, so only the AutoJs6 host can reach them; the designer editor is an exported component without a permission that only accepts a script document Uri handed over by the user, and reads and writes are limited to that Uri
-- Background behavior: the plugin has no resident service or scheduled task and only receives one system broadcast when it is updated, to normalize its launcher icon components; it consumes nothing while not loaded by the host and while neither the designer nor the gallery is open
-- Data boundary: the renderer never reads or writes script data or user files, and interface state lives only in the host process memory; designer projects and drafts live in the plugin's private directory, are imported and exported only through the system document picker, or read and write a single script file through a Uri the user handed over; the project directory is shared only through the plugin's own content provider, per request, when handing a project to AutoJs6; an import keeps access to the picked file when its provider allows it, but the file is only read or written when the user chooses "Write back to source" or "Re-import from source"
-- Script sandbox: the designer's interactive preview runs a JavaScript project's script inside the plugin with Rhino's interpreter. It offers compose, console, toast and timers only; Java / Android classes, files, the network and other AutoJs6 modules are out of reach, every run has instruction and time limits, and what it does stays on the canvas: the project is never written
-- Backup policy: app backup and device transfer are disabled, and the plugin holds no data worth migrating
-- Layout preview: the canvas of a UI (XML) project is drawn by the installed AutoJs6: the plugin hands only the XML fragment and the binding values to the AutoJs6 preview service (protected by the PLUGIN signature permission), AutoJs6 creates the views with its ui mode layout inflater and draws them back, runs no project script and cannot reach the plugin's project files; that preview runtime appears in the AutoJs6 running list and can be stopped at any time; from 1.8.0, with an AutoJs6 that takes them (preview contract v3), the plugin also hands over a read-only zip copy of the project's files (a folder project, or the res/ folder beside a script file) so the layout and the run resolve its resources
-- Interactive preview (UI projects): with the switch on, the plugin hands the script text to the AutoJs6 preview service and AutoJs6 runs it as a normal ui mode script (the same engine and script permissions as "Run in AutoJs6", side effects really happen), shows only its ui.layout content on the canvas and sends the console output back; each project asks once before its first run, the run appears in the AutoJs6 running list, and it ends when the switch goes off, the designer is left or it is stopped from AutoJs6; the script does not run in the plugin's process and the plugin does not widen its permissions; from 1.9.0, AutoJs6 compiles TSX scripts with TypeScript Engine before running them, and stops a script that keeps the main thread busy longer than the limit on the settings page
-- Folder access and project zips (1.8.0): a script opened through a content Uri reads and writes layout files only in the folder the user picks in the system folder picker, after checking the script is in it (read and write access is kept for that folder only); folder projects reach AutoJs6 as a zip through the plugin's own content provider with a per-request read grant, and AutoJs6 unpacks it only after checking every entry stays inside the project
+**What to do when mounting asks for UI mode**
 
-More information (quick start, build notes, roadmap) is available on the project page: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose
+`compose.mount` works only in UI mode scripts; add `'ui';` at the start of the script. A non-UI script can use `compose.floaty` or `compose.dialog` instead.
+
+**When the designer runs scripts**
+
+While editing, the designer only parses the script and previews it with the plugin's own renderer; event handlers do not run. With "Interact" on, a JavaScript project runs in a sandbox that offers only compose, console, toast and timers, and a run longer than about 3 seconds is stopped; a "UI (XML)" project is fully run by AutoJs6, so side effects such as file and network access really happen.
+
+**Why the designer refuses to open some scripts**
+
+The designer recognizes only top-level `compose.state` declarations and a single `compose.mount`, `compose.floaty` or `compose.dialog` call, and keeps other statements as they are. Structures that cannot map to the canvas, such as several mounts or a root that is not a compose component, are refused with the line and column.
+
+**Using this plugin in packaged apps**
+
+A packaged app also needs a compatible 3-Block Compose installed and enabled on the device at run time, and its enabled state is recorded separately for that app.
+
+See [AutoJs6 documentation > 3-Block Compose](https://docs.autojs6.com/#/compose) for the full API, [AutoJs6 documentation > 3-Block Compose designer](https://docs.autojs6.com/#/composeDesigner) for the designer, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) for other information.

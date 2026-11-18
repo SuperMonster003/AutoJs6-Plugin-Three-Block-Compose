@@ -1,59 +1,70 @@
-3-Block Compose 是 AutoJs6 的界面渲染插件. 腳本透過宿主提供的 `compose` / `$compose` 入口宣告界面, 插件在宿主進程內以 Jetpack Compose 與 Material 3 完成渲染. 目前預覽同時支援 `"ui";` 模式的 Activity 內容與非 ui 腳本的懸浮窗.
+3-Block Compose 讓 AutoJs6 腳本使用 Jetpack Compose 與 Material 3 界面: 腳本通過 `compose` 聲明界面, 插件負責渲染, 可用於 UI 模式頁面, 懸浮窗與對話框. 插件還提供可視化設計器與組件畫廊, 從桌面圖標打開.
 
-2.0.0 是當前公開發行版 (GitHub Release, 已登記官方插件索引), 與 AutoJs6 6.8.0 正式發佈對齊: 插件功能與 1.9.0 相同, 說明與文檔改按 AutoJs6 版本號書寫. 需要 AutoJs6 6.8.0 或更高版本; 編輯器選單的 "在 3-Block Compose 設計器中打開", UI (XML) 工程的佈局預覽與互動預覽, 文件夾工程的運行與匯入, 以及 AutoJs6 編輯器內的佈局預覽面板都包含在 AutoJs6 6.8.0 正式版中. 6.8.0 正式發佈前的測試構建可能缺少其中一部分, 插件按 AutoJs6 實際提供的能力降級. 設計器的 TSX 工程與 TSX 的 UI 工程需要 TypeScript Engine 0.7.0. 本插件提供 UI 頁面, 懸浮窗, 可視化設計器 (Compose 與 UI 工程), 五個示例, API 參考, 設計器指南頁與 TypeScript 聲明. 已驗證的兼容性及性能範圍記錄在路線圖中. 圖標已採用維護者提供的正式圖稿.
+### 開始使用
 
-### 使用方式
+1. 確認 AutoJs6 插件中心裏本插件已啟用.
+2. 從桌面圖標打開 3-Block Compose, 點 + 按鈕 "新建工程", 或在菜單中選擇 "匯入腳本或 zip".
+3. 在畫布或 "大綱" 中選中節點, 在 "屬性" 頁修改, 完成後點 "儲存".
+4. 在編輯頁菜單中選擇 "在 AutoJs6 中運行" 運行腳本, 或選擇 "在 AutoJs6 編輯器中打開" 繼續編寫.
 
-1. 安裝 AutoJs6 6.8.0 或更高版本 (插件要求的最低版本為 6.8.0 / 5322)
-2. 安裝此插件 APK; 從啟動器打開 3-Block Compose 進入設計器首頁, 可新建腳本工程, 或從頂部欄打開組件展示與設定
-3. 在 AutoJs6 的插件中心確認 3-Block Compose 已被識別並處於啟用狀態
-4. 在腳本中使用 `compose` 或 `$compose`; 透過 `compose.mount` 掛載 Activity 內容, 或先授予宿主懸浮窗權限再使用 `compose.floaty`
-5. 編輯頁選單提供發送運行, 在 AutoJs6 編輯器中打開, 匯入 AutoJs6 腳本目錄, 複製與匯出; 在 AutoJs6 編輯器選單 (需 AutoJs6 6.8.0 或更高版本) 或檔案管理器中選擇 3-Block Compose 也可以直接編輯腳本檔案
+### 主要功能
 
-### 兼容性
+- **Material 3 組件**: 文字, 按鈕, 輸入框, 列表, 導航, 菜單, 日期選擇等組件, 支援狀態, 事件與修飾鏈.
+- **多種承載方式**: `compose.mount` 顯示 UI 模式頁面, `compose.floaty` 建立懸浮窗, `compose.dialog` 顯示對話框, `compose.attach` 嵌入 XML 佈局.
+- **可視化設計器**: 編輯 JavaScript, TSX 與 "UI (XML)" 工程, 提供畫布, "大綱", "屬性", "狀態" 與 "控制台" 頁, 並即時顯示 "校驗結果".
+- **互動預覽**: 打開 "互動預覽" 後, JavaScript 工程在插件內的受限沙盒中運行; "UI (XML)" 工程交給 AutoJs6 真實運行, 首次打開時需要確認.
+- **組件畫廊**: "組件畫廊" 按類別展示組件的預覽與腳本, 可以 "複製腳本" 或 "在 AutoJs6 中運行".
+- **編輯器聯動**: AutoJs6 編輯器菜單中的 "在 3-Block Compose 設計器中打開" 直接編輯當前腳本, 儲存後回到編輯器會自動載入修改.
+- **工程管理**: 可以匯入腳本, zip 與文件夾, 選擇 "匯出到檔案", 或通過 "匯入 AutoJs6 腳本目錄" 交給 AutoJs6.
 
-- 最低 AutoJs6 版本: 6.8.0 (5322) 或更高; 低於該版本的宿主會在插件中心提示不兼容
-- Android 版本: 7.0 (API 24) 或更高
-- 處理器架構: arm64-v8a / armeabi-v7a / x86_64 / x86 (單一 APK 內置全部四種, 無需按架構選擇安裝包)
-- Compose 版本: 由插件自帶 (BOM 2026.09.00), 不依賴宿主的 Compose 運行時
-- 契約版本: 2; 宿主與插件透過契約版本協商, 不匹配時拒絕載入並給出明確錯誤
-- 打包應用仍需另外安裝兼容的 3-Block Compose 插件, 啟用/授權記錄屬於該應用; 兼容性檢查依據內置 AutoJs6 執行時, 不是打包應用自身的 versionCode
-- View 工廠在渲染前於主執行緒執行. 無效替換保留目前內容; 同一 View 不可屬於兩個節點, 也不會從其他父視圖被搶佔. 借用的 View 保留原有監聽器, 外部資源仍由呼叫方管理
-- cancelable=false 同時禁止返回鍵, 點擊外部和下滑關閉; 主動關閉與腳本結束仍會清理彈窗, 保留現有頁面和其他工作階段
-- 此版本使用 3-Block Compose 契約 V2, 需要配套 AutoJs6 6.8.0 / 5322; TSX 配套需要 TypeScript Engine 0.6.7. 新宿主仍可使用舊 V1 渲染器的原有元件, 擴充元件需要 V2 渲染器
-- compose.memo 由 AutoJs6 6.8.0 / 5323 提供, 可在 render 中重用依賴未變化的片段; 此插件無需更新, TSX 配套需要 TypeScript Engine 0.6.8
-- 契約類 (org.autojs.plugin.compose.api) 自 1.2.0 起隨插件打包供獨立進程使用; 在 AutoJs6 內仍由宿主提供同名類, 插件副本不生效
-- 設計器在插件自身進程運行, 不依賴 AutoJs6; 發送運行, 在 AutoJs6 編輯器中打開與匯入 AutoJs6 腳本目錄需要已安裝 AutoJs6, 編輯器選單的 "在 3-Block Compose 設計器中打開" 需要 AutoJs6 6.8.0 或更高版本
-- 設計器的 TSX 工程需要 TypeScript Engine 0.7.0 或更高版本 (提供語法樹解析服務), 發送運行時由 AutoJs6 經 TypeScript Engine 編譯; 未安裝或版本過低時 TSX 工程以唯讀源碼方式打開, 可查看與複製
-- 設計器在互動預覽中運行腳本需要 Android 8.0 (API 26) 或更高版本 (沙盒中的 JavaScript Date 基於 java.time); 更低版本的裝置上, JavaScript 工程按 TSX 工程的方式預覽
-- UI (XML) 工程的佈局預覽需要 AutoJs6 6.8.0 或更高版本 (插件按預覽服務是否存在判斷, 不按版本號), Android 11 (API 30) 起畫布嵌入 AutoJs6 繪製的真實視圖, 更低版本顯示位圖快照; 沒有該服務時 UI 工程仍可編輯, 畫布說明原因
-- UI (XML) 工程的互動預覽需要 AutoJs6 6.8.0 或更高版本與 Android 13 (API 33) 或更高版本; Android 13 - 14 上畫布中的輸入框收不到鍵盤輸入, Android 15 起可以; 不滿足條件時不顯示開關, 畫布上方說明原因, 可改用 "在 AutoJs6 中運行"
-- 帶佈局檔案的 UI 工程 (1.8.0): 預覽使用工程檔案 (res 資源, 佈局檔案) 與在 AutoJs6 中運行或匯入文件夾工程需要 AutoJs6 6.8.0 或更高版本; 更早的版本中這兩個去向換成一行提示
-- 互動預覽的新能力 (1.9.0): 畫布內的對話框, 返回鍵按鈕, 暫停與恢復, 狀態欄顏色和主線程佔用上限需要 AutoJs6 6.8.0 或更高版本; TSX 的 UI 工程在互動預覽中運行另需 TypeScript Engine 0.7.0 或更高版本, 未安裝時可改用 "在 AutoJs6 中運行"
-- AutoJs6 6.8.0 起編輯器內可以預覽 ui 模式腳本的佈局 (工具欄 "預覽" 開關, 點按控件跳到源碼行), 由 AutoJs6 自己完成, 不需要本插件; 已安裝本插件 1.2.0 或更高版本時, 預覽面板與編輯器 "更多" 選單提供 "在 3-Block Compose 設計器中打開"
+### 在腳本中使用
+
+UI 模式腳本用 `compose.state` 保存狀態, 把渲染函數交給 `compose.mount`, 狀態變化後界面自動更新:
+
+```js
+'ui';
+
+let count = compose.state(0);
+compose.mount(function () {
+    return compose.Column({padding: 16},
+        compose.Text({key: 'count', text: 'Count: ' + count.value}),
+        compose.Button({key: 'increment', onClick: function () {
+            count.value++;
+        }}, 'Increment'));
+});
+```
+
+- 非 UI 腳本可以用 `compose.floaty` 建立懸浮窗, 需要先為 AutoJs6 授予懸浮窗權限; 缺少權限時報 `PERMISSION_REQUIRED`, 不會自動打開授權頁面.
+- `.tsx` 文件可以用 TSX 標籤編寫界面, 需要 TypeScript Engine 插件; 普通 `.js` 腳本不需要.
+- Bun 中透過 `host.compose` 使用, 需先在 Bun Runtime 插件的設定頁開啟 `ui.compose`.
+
+### 運行要求
+
+- Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.
+- 設計器中的 TSX 工程需要 TypeScript Engine 0.7.0 或更高版本, 未安裝時以唯讀源碼打開.
+- 互動預覽中運行 JavaScript 工程需要 Android 8.0 或更高版本; "UI (XML)" 工程的互動預覽需要 Android 13 或更高版本, Android 15 起畫布中的輸入框才能接收鍵盤輸入.
+- 設計器在沒有 AutoJs6 時也可以編輯工程; 運行, 在 AutoJs6 編輯器中打開與佈局預覽需要已安裝 AutoJs6.
 
 ### 常見問題
 
-- 展示中的示例如何運行? 點擊 "在 AutoJs6 中運行" 會把腳本交給已安裝的 AutoJs6 執行; 展示本身只顯示預覽與代碼, 不執行腳本
-- 設計器能打開任意腳本嗎? 它只解釋頂層的 `compose.state` 聲明與唯一的 `compose.mount` / `floaty` / `dialog` 調用, 其它語句按源碼原樣保留; 根節點不是 compose 工廠, 多處掛載, 渲染函數無 return 等無法映射的結構會拒絕打開並指出行列; TSX 工程中 `compose.X` / `compose:X` 標籤是可編輯的節點, 其它標籤與 `{}` 表達式按原文保留, XML 標籤與展開屬性會拒絕
-- 設計器會執行腳本嗎? 只在互動預覽中. 編輯時它只解析腳本 (JavaScript 用 Rhino 解析器, TSX 用 TypeScript Engine 的解析服務) 並用插件自帶的渲染器預覽, 事件處理函式不會執行, state 顯示初值或狀態面板中設定的預覽值. 開啟互動預覽後, JavaScript 工程的腳本在插件內受限的沙盒中運行 (需要 Android 8.0 或更高版本): 只提供 compose, console, toast 與計時器, 不能存取 Java / Android 類別, 檔案, 網絡或其他 AutoJs6 模組, 單次運行超過約 3 秒會被停止, 運行結果只顯示在畫布上, 不會修改工程. TSX 工程 (以及 Android 8.0 以下裝置上的工程) 不運行腳本, 綁定了 state 的控制項只改變預覽值. 真正運行腳本要交給 AutoJs6. UI (XML) 工程的畫布由 AutoJs6 的預覽服務只做佈局 (建立視圖並繪製), 不運行工程的腳本; `{{ }}` 綁定的值來自腳本頂層的字面量聲明 (在沙盒中求值) 或綁定值面板的覆蓋. 1.7.0 起 UI (XML) 工程的互動預覽不同: 打開開關後 AutoJs6 會像 "在 AutoJs6 中運行" 一樣真實運行整份腳本 (沒有沙箱的限制, 副作用真實發生, 每個工程首次打開時先確認), 只是 ui.layout 的內容顯示在畫布上; 結果仍不寫入工程; 1.9.0 起 TSX 的 UI 工程也可以這樣運行 (AutoJs6 先經 TypeScript Engine 編譯)
-- 為甚麼找不到 `compose`? 全域物件由匹配的本地宿主構建提供, 單獨安裝插件 APK 不會加入該入口
-- 是否需要卸載其它界面插件? 不需要, 3-Block Compose 與現有 `ui` 模組及其它插件互不影響
-- 插件變更時會怎樣? 更新, 解除安裝或停用插件會關閉活動會話並報告對應錯誤; 兼容且啟用的插件允許重新掛載
-- 懸浮窗需要甚麼條件? 先授予宿主懸浮窗權限, 輸入文字前呼叫 `window.requestFocus()`. 若 HyperOS 未顯示窗口, 請先返回桌面. 缺少權限會回傳 PERMISSION_REQUIRED, 不會自動彈出授權界面
-- 能否使用 TSX 或任意 Compose 函式? 配合匹配的宿主與 TypeScript Engine, TSX 可使用文件列出的 Compose 節點工廠. 不支援任意 Kotlin Composable 函式或自訂 TSX 元件
-- 旋轉是否遺失狀態? 目前宿主自行處理一般方向變化, 保留腳本引擎. 真正的 Activity 重建或銷毀會關閉該引擎及所屬會話, 不自動還原業務狀態
-- 選擇器如何尋找元件? testTag 按原樣公開為 ID, 不加入套件名稱前綴. id/testTag 與 desc/contentDescription 是不同資訊; Button 的文字可能是子節點, 必要時沿 parent() 尋找可點擊祖先
+**調用 `compose` 時報錯的原因**
 
-### 權限與安全
+`compose` 由 AutoJs6 提供, 渲染由本插件完成. 本插件未安裝, 已被關閉或與 AutoJs6 不兼容時調用會報錯; 在插件中心啟用或更新本插件後重新運行腳本, 也可以先用 `compose.isAvailable()` 檢查.
 
-- 組件保護: Wake Activity 與 INFO 服務均受 `org.autojs.permission.PLUGIN` 簽名權限保護, 只有 AutoJs6 宿主可以訪問; 設計器編輯頁是無權限的導出組件, 只接收用戶交出的腳本文檔 Uri, 讀寫都限於該 Uri
-- 後台行為: 插件沒有常駐服務與定時任務, 僅在自身被更新時接收一次系統廣播以校正啟動器圖標組件; 不被宿主加載且未打開設計器或畫廊時不消耗資源
-- 數據邊界: 渲染器不讀寫腳本數據與用戶檔案, 界面狀態只存在於宿主進程內存中; 設計器的工程與草稿存於插件私有目錄, 只經系統檔案選擇器匯入匯出, 或按用戶交出的 Uri 讀寫單個腳本檔案; 工程目錄僅通過插件自己的內容提供器在交給 AutoJs6 時按次授權; 匯入時會保留所選檔案的存取權限 (提供者允許時), 但只在用戶選擇 "寫回來源" 或 "從來源重新匯入" 時讀寫該檔案
-- 腳本沙盒: 設計器的互動預覽在插件進程內以 Rhino 解譯器運行 JavaScript 工程的腳本, 只提供 compose, console, toast 與計時器; 不能存取 Java / Android 類別, 檔案, 網絡或其他 AutoJs6 模組, 每次運行都有指令數與時長上限, 運行結果只用於畫布, 不會寫入工程
-- 備份策略: 已停用應用備份與裝置遷移, 插件本身不持有任何需要遷移的數據
-- 佈局預覽: UI (XML) 工程的畫布由已安裝的 AutoJs6 繪製: 插件只把 XML 片段與綁定值經 AutoJs6 的預覽服務 (受 PLUGIN 簽名權限保護) 交給它, AutoJs6 以 ui 模式的佈局器建立視圖並畫回, 不運行工程的腳本, 也不能存取插件的工程檔案; 該預覽運行時出現在 AutoJs6 的運行列表中, 可隨時停止; 1.8.0 起, 對支援的 AutoJs6 (預覽契約 v3), 插件還會交出工程檔案的唯讀 zip 副本 (文件夾工程, 或腳本檔案旁的 res 目錄), 供佈局與運行解析資源
-- 互動預覽 (UI 工程): 打開開關後, 插件把腳本文本交給 AutoJs6 的預覽服務, AutoJs6 以普通 ui 模式運行它 (與 "在 AutoJs6 中運行" 相同的引擎與腳本權限, 副作用真實發生), 只把 ui.layout 的內容顯示在畫布上並把控制台輸出回傳; 每個工程首次打開時需要確認, 運行出現在 AutoJs6 的運行列表中, 關閉開關, 離開設計器或從 AutoJs6 停止即結束; 腳本不在插件進程中運行, 插件也不擴大腳本的權限; 1.9.0 起 TSX 腳本由 AutoJs6 經 TypeScript Engine 編譯後運行, 腳本佔用主線程超過設定頁中的上限時由 AutoJs6 停止
-- 文件夾授權與工程 zip (1.8.0): 以內容 Uri 打開的腳本只在用戶於系統文件夾選擇器中選定, 且核對含有該腳本的文件夾裏讀寫佈局檔案 (只保留該文件夾的讀寫授權); 文件夾工程以 zip 經插件自己的內容提供器按次授予讀取權限交給 AutoJs6, AutoJs6 核對每個條目都在工程內後才解壓
+**掛載時提示需要 UI 模式的處理**
 
-更多資訊 (快速開始, 構建說明, 路線圖) 見專案主頁: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose
+`compose.mount` 只能在 UI 模式腳本中使用, 在腳本開頭加上 `'ui';` 即可; 非 UI 腳本可以改用 `compose.floaty` 或 `compose.dialog`.
+
+**設計器運行腳本的情形**
+
+編輯時只解析腳本並用插件自帶的渲染器預覽, 事件處理函數不會執行. 打開 "互動預覽" 後, JavaScript 工程在沙盒中運行, 只能使用 compose, console, toast 與定時器, 單次運行超過約 3 秒會被停止; "UI (XML)" 工程由 AutoJs6 完整運行, 文件, 網絡等副作用會真實發生.
+
+**設計器拒絕打開某些腳本的原因**
+
+設計器只識別頂層的 `compose.state` 聲明與唯一的 `compose.mount`, `compose.floaty` 或 `compose.dialog` 調用, 其他語句原樣保留; 多處掛載, 根節點不是 compose 組件等結構無法對應到畫布, 會拒絕打開並指出行列.
+
+**打包應用使用本插件的條件**
+
+打包後的應用在運行時同樣需要設備上安裝並啟用兼容的 3-Block Compose, 啟用狀態按該應用單獨記錄.
+
+完整的 API 見 [AutoJs6 文檔 > 3-Block Compose](https://docs.autojs6.com/#/compose), 設計器用法見 [AutoJs6 文檔 > 3-Block Compose 設計器](https://docs.autojs6.com/#/composeDesigner), 其他資訊見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose).

@@ -1,59 +1,70 @@
-3-Block Compose 是 AutoJs6 的介面轉譯外掛程式. 指令碼透過宿主提供的 `compose` / `$compose` 入口宣告介面, 外掛程式在宿主處理程序內以 Jetpack Compose 與 Material 3 完成轉譯. 目前預覽同時支援 `"ui";` 模式的 Activity 內容與非 ui 指令碼的懸浮視窗.
+3-Block Compose 讓 AutoJs6 指令碼使用 Jetpack Compose 與 Material 3 介面: 指令碼透過 `compose` 宣告介面, 外掛負責轉譯, 可用於 UI 模式頁面, 懸浮窗與對話方塊. 外掛還提供視覺化設計器與元件畫廊, 從桌面圖示開啟.
 
-2.0.0 是目前公開發行版 (GitHub Release, 已登記官方外掛索引), 與 AutoJs6 6.8.0 正式發布對齊: 外掛功能與 1.9.0 相同, 說明與文件改按 AutoJs6 版本號書寫. 需要 AutoJs6 6.8.0 或更新版本; 編輯器選單的 "在 3-Block Compose 設計器中開啟", UI (XML) 專案的佈局預覽與互動預覽, 資料夾專案的執行與匯入, 以及 AutoJs6 編輯器內的佈局預覽面板都包含在 AutoJs6 6.8.0 正式版中. 6.8.0 正式發布前的測試建置可能缺少其中一部分, 外掛按 AutoJs6 實際提供的能力降級. 設計器的 TSX 專案與 TSX 的 UI 專案需要 TypeScript Engine 0.7.0. 本外掛提供 UI 頁面, 懸浮視窗, 視覺化設計器 (Compose 與 UI 專案), 五個範例, API 參考, 設計器指南頁與 TypeScript 宣告. 已驗證的相容性及效能範圍記錄在路線圖中. 圖示已採用維護者提供的正式圖稿.
+### 開始使用
 
-### 使用方式
+1. 確認 AutoJs6 外掛中心裡本外掛已啟用.
+2. 從桌面圖示開啟 3-Block Compose, 點 + 按鈕 "新增專案", 或在選單中選擇 "匯入指令碼或 zip".
+3. 在畫布或 "大綱" 中選取節點, 在 "屬性" 頁修改, 完成後點 "儲存".
+4. 在編輯頁選單中選擇 "在 AutoJs6 中執行" 執行指令碼, 或選擇 "在 AutoJs6 編輯器中開啟" 繼續撰寫.
 
-1. 安裝 AutoJs6 6.8.0 或更新版本 (外掛要求的最低版本為 6.8.0 / 5322)
-2. 安裝此外掛 APK; 從啟動器開啟 3-Block Compose 進入設計器首頁, 可新增指令碼專案, 或從頂部列開啟元件展示與設定
-3. 在 AutoJs6 的外掛程式中心確認 3-Block Compose 已被識別並處於啟用狀態
-4. 在指令碼中使用 `compose` 或 `$compose`; 透過 `compose.mount` 掛載 Activity 內容, 或先授予宿主懸浮視窗權限再使用 `compose.floaty`
-5. 編輯頁選單提供傳送執行, 在 AutoJs6 編輯器中開啟, 匯入 AutoJs6 指令碼目錄, 複製與匯出; 在 AutoJs6 編輯器選單 (需 AutoJs6 6.8.0 或更新版本) 或檔案管理員中選擇 3-Block Compose 也可以直接編輯指令碼檔案
+### 主要功能
 
-### 相容性
+- **Material 3 元件**: 文字, 按鈕, 輸入框, 清單, 導覽, 選單, 日期選擇等元件, 支援狀態, 事件與修飾鏈.
+- **多種承載方式**: `compose.mount` 顯示 UI 模式頁面, `compose.floaty` 建立懸浮窗, `compose.dialog` 顯示對話方塊, `compose.attach` 嵌入 XML 版面配置.
+- **視覺化設計器**: 編輯 JavaScript, TSX 與 "UI (XML)" 專案, 提供畫布, "大綱", "屬性", "狀態" 與 "主控台" 頁, 並即時顯示 "驗證結果".
+- **互動預覽**: 開啟 "互動預覽" 後, JavaScript 專案在外掛內的受限沙箱中執行; "UI (XML)" 專案交給 AutoJs6 實際執行, 第一次開啟時需要確認.
+- **元件畫廊**: "元件畫廊" 依類別展示元件的預覽與指令碼, 可以 "複製指令碼" 或 "在 AutoJs6 中執行".
+- **編輯器連動**: AutoJs6 編輯器選單中的 "在 3-Block Compose 設計器中開啟" 直接編輯目前的指令碼, 儲存後回到編輯器會自動載入修改.
+- **專案管理**: 可以匯入指令碼, zip 與資料夾, 選擇 "匯出至檔案", 或透過 "匯入 AutoJs6 指令碼目錄" 交給 AutoJs6.
 
-- 最低 AutoJs6 版本: 6.8.0 (5322) 或更新; 低於該版本的宿主會在外掛程式中心提示不相容
-- Android 版本: 7.0 (API 24) 或更新
-- 處理器架構: arm64-v8a / armeabi-v7a / x86_64 / x86 (單一 APK 內建全部四種, 無需依架構選擇安裝套件)
-- Compose 版本: 由外掛程式自帶 (BOM 2026.09.00), 不依賴宿主的 Compose 執行階段
-- 契約版本: 2; 宿主與外掛程式透過契約版本協商, 不相符時拒絕載入並給出明確錯誤
-- 打包應用程式仍需另外安裝相容的 3-Block Compose 外掛, 啟用/授權記錄屬於該應用程式; 相容性檢查依據內建 AutoJs6 執行階段, 不是打包應用程式自身的 versionCode
-- View 工廠在轉譯前於主執行緒執行. 無效替換保留目前內容; 同一 View 不可屬於兩個節點, 也不會從其他父檢視被搶佔. 借用的 View 保留原有監聽器, 外部資源仍由呼叫端管理
-- cancelable=false 同時禁止返回鍵, 點擊外部和下滑關閉; 主動關閉與指令碼結束仍會清理彈窗, 保留現有頁面和其他工作階段
-- 此版本使用 3-Block Compose 契約 V2, 需要配套 AutoJs6 6.8.0 / 5322; TSX 配套需要 TypeScript Engine 0.6.7. 新宿主仍可使用舊 V1 轉譯器的原有元件, 擴充元件需要 V2 轉譯器
-- compose.memo 由 AutoJs6 6.8.0 / 5323 提供, 可在 render 中重用依賴未變化的片段; 此外掛無需更新, TSX 配套需要 TypeScript Engine 0.6.8
-- 契約類別 (org.autojs.plugin.compose.api) 自 1.2.0 起隨外掛打包供獨立處理程序使用; 在 AutoJs6 內仍由宿主提供同名類別, 外掛副本不生效
-- 設計器在外掛自身處理程序執行, 不依賴 AutoJs6; 傳送執行, 在 AutoJs6 編輯器中開啟與匯入 AutoJs6 指令碼目錄需要已安裝 AutoJs6, 編輯器選單的 "在 3-Block Compose 設計器中開啟" 需要 AutoJs6 6.8.0 或更新版本
-- 設計器的 TSX 專案需要 TypeScript Engine 0.7.0 或更新版本 (提供語法樹解析服務), 傳送執行時由 AutoJs6 經 TypeScript Engine 編譯; 未安裝或版本過舊時 TSX 專案以唯讀原始碼方式開啟, 可檢視與複製
-- 設計器在互動預覽中執行指令碼需要 Android 8.0 (API 26) 或更新版本 (沙盒中的 JavaScript Date 以 java.time 為基礎); 更舊版本的裝置上, JavaScript 專案按 TSX 專案的方式預覽
-- UI (XML) 專案的佈局預覽需要 AutoJs6 6.8.0 或更新版本 (外掛按預覽服務是否存在判斷, 不按版本號), Android 11 (API 30) 起畫布嵌入 AutoJs6 繪製的真實檢視, 更舊版本顯示點陣圖快照; 沒有該服務時 UI 專案仍可編輯, 畫布說明原因
-- UI (XML) 專案的互動預覽需要 AutoJs6 6.8.0 或更新版本與 Android 13 (API 33) 或更新版本; Android 13 - 14 上畫布中的輸入框收不到鍵盤輸入, Android 15 起可以; 不符合條件時不顯示開關, 畫布上方說明原因, 可改用 "在 AutoJs6 中執行"
-- 帶佈局檔案的 UI 專案 (1.8.0): 預覽使用專案檔案 (res 資源, 佈局檔案) 與在 AutoJs6 中執行或匯入資料夾專案需要 AutoJs6 6.8.0 或更新版本; 更早的版本中這兩個去向換成一行提示
-- 互動預覽的新能力 (1.9.0): 畫布內的對話框, 返回鍵按鈕, 暫停與恢復, 狀態列顏色和主執行緒佔用上限需要 AutoJs6 6.8.0 或更新版本; TSX 的 UI 專案在互動預覽中執行另需 TypeScript Engine 0.7.0 或更新版本, 未安裝時可改用 "在 AutoJs6 中執行"
-- AutoJs6 6.8.0 起編輯器內可以預覽 ui 模式指令碼的佈局 (工具列 "預覽" 開關, 點按元件跳到原始碼行), 由 AutoJs6 自己完成, 不需要本外掛; 已安裝本外掛 1.2.0 或更新版本時, 預覽面板與編輯器 "更多" 選單提供 "在 3-Block Compose 設計器中開啟"
+### 在指令碼中使用
+
+UI 模式指令碼用 `compose.state` 儲存狀態, 把轉譯函式交給 `compose.mount`, 狀態變化後介面自動更新:
+
+```js
+'ui';
+
+let count = compose.state(0);
+compose.mount(function () {
+    return compose.Column({padding: 16},
+        compose.Text({key: 'count', text: 'Count: ' + count.value}),
+        compose.Button({key: 'increment', onClick: function () {
+            count.value++;
+        }}, 'Increment'));
+});
+```
+
+- 非 UI 指令碼可以用 `compose.floaty` 建立懸浮窗, 需要先為 AutoJs6 授予懸浮窗權限; 缺少權限時回報 `PERMISSION_REQUIRED`, 不會自動開啟授權頁面.
+- `.tsx` 檔案可以用 TSX 標籤撰寫介面, 需要 TypeScript Engine 外掛; 一般 `.js` 指令碼不需要.
+- Bun 中透過 `host.compose` 使用, 需先在 Bun Runtime 外掛的設定頁開啟 `ui.compose`.
+
+### 執行需求
+
+- Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.
+- 設計器中的 TSX 專案需要 TypeScript Engine 0.7.0 或更高版本, 未安裝時以唯讀原始碼開啟.
+- 互動預覽中執行 JavaScript 專案需要 Android 8.0 或更高版本; "UI (XML)" 專案的互動預覽需要 Android 13 或更高版本, Android 15 起畫布中的輸入框才能接收鍵盤輸入.
+- 設計器在沒有 AutoJs6 時也可以編輯專案; 執行, 在 AutoJs6 編輯器中開啟與版面配置預覽需要已安裝 AutoJs6.
 
 ### 常見問題
 
-- 展示中的範例如何執行? 點選 "在 AutoJs6 中執行" 會把指令碼交給已安裝的 AutoJs6 執行; 展示本身只呈現預覽與程式碼, 不執行指令碼
-- 設計器能開啟任意指令碼嗎? 它只解釋頂層的 `compose.state` 宣告與唯一的 `compose.mount` / `floaty` / `dialog` 呼叫, 其它陳述式按原始碼原樣保留; 根節點不是 compose 工廠, 多處掛載, 轉譯函式無 return 等無法對應的結構會拒絕開啟並指出行列; TSX 專案中 `compose.X` / `compose:X` 標籤是可編輯的節點, 其它標籤與 `{}` 運算式按原文保留, XML 標籤與展開屬性會拒絕
-- 設計器會執行指令碼嗎? 只在互動預覽中. 編輯時它只解析指令碼 (JavaScript 用 Rhino 解析器, TSX 用 TypeScript Engine 的解析服務) 並用外掛自帶的轉譯器預覽, 事件處理函式不會執行, state 顯示初值或狀態面板中設定的預覽值. 開啟互動預覽後, JavaScript 專案的指令碼在外掛內受限的沙盒中執行 (需要 Android 8.0 或更新版本): 只提供 compose, console, toast 與計時器, 不能存取 Java / Android 類別, 檔案, 網路或其他 AutoJs6 模組, 單次執行超過約 3 秒會被停止, 執行結果只顯示在畫布上, 不會修改專案. TSX 專案 (以及 Android 8.0 以下裝置上的專案) 不執行指令碼, 繫結了 state 的控制項只改變預覽值. 真正執行指令碼要交給 AutoJs6. UI (XML) 專案的畫布由 AutoJs6 的預覽服務只做佈局 (建立檢視並繪製), 不執行專案的指令碼; `{{ }}` 繫結的值來自指令碼頂層的字面值宣告 (在沙盒中求值) 或繫結值面板的覆寫. 1.7.0 起 UI (XML) 專案的互動預覽不同: 開啟開關後 AutoJs6 會像 "在 AutoJs6 中執行" 一樣真實執行整份指令碼 (沒有沙箱的限制, 副作用真實發生, 每個專案首次開啟時先確認), 只是 ui.layout 的內容顯示在畫布上; 結果仍不寫入專案; 1.9.0 起 TSX 的 UI 專案也可以這樣執行 (AutoJs6 先經 TypeScript Engine 編譯)
-- 為什麼找不到 `compose`? 全域物件由相符的本機宿主建置提供, 單獨安裝外掛程式 APK 不會加入該入口
-- 是否需要解除安裝其它介面外掛程式? 不需要, 3-Block Compose 與現有 `ui` 模組及其它外掛程式互不影響
-- 外掛變更時會怎樣? 更新, 解除安裝或停用外掛會關閉作用中的工作階段並報告對應錯誤; 相容且啟用的外掛允許重新掛載
-- 懸浮視窗需要什麼條件? 先授予宿主懸浮視窗權限, 輸入文字前呼叫 `window.requestFocus()`. 若 HyperOS 未顯示視窗, 請先返回桌面. 缺少權限會傳回 PERMISSION_REQUIRED, 不會自動彈出授權介面
-- 能否使用 TSX 或任意 Compose 函式? 配合相符的宿主與 TypeScript Engine, TSX 可使用文件列出的 Compose 節點工廠. 不支援任意 Kotlin Composable 函式或自訂 TSX 元件
-- 旋轉是否遺失狀態? 目前宿主自行處理一般方向變化, 保留指令碼引擎. 真正的 Activity 重建或銷毀會關閉該引擎及所屬工作階段, 不自動還原業務狀態
-- 選擇器如何尋找元件? testTag 按原樣公開為 ID, 不加入套件名稱前綴. id/testTag 與 desc/contentDescription 是不同資訊; Button 的文字可能是子節點, 必要時沿 parent() 尋找可點擊祖先
+**呼叫 `compose` 時發生錯誤的原因**
 
-### 權限與安全
+`compose` 由 AutoJs6 提供, 轉譯由本外掛完成. 本外掛未安裝, 已被關閉或與 AutoJs6 不相容時呼叫會發生錯誤; 在外掛中心啟用或更新本外掛後重新執行指令碼, 也可以先用 `compose.isAvailable()` 檢查.
 
-- 元件保護: Wake Activity 與 INFO 服務均受 `org.autojs.permission.PLUGIN` 簽章權限保護, 只有 AutoJs6 宿主可以存取; 設計器編輯頁是無權限的匯出元件, 只接收使用者交出的指令碼文件 Uri, 讀寫都限於該 Uri
-- 背景行為: 外掛沒有常駐服務與定時工作, 僅在自身被更新時接收一次系統廣播以校正啟動器圖示元件; 不被宿主載入且未開啟設計器或展示頁時不消耗資源
-- 資料邊界: 轉譯器不讀寫指令碼資料與使用者檔案, 介面狀態只存在於宿主處理程序記憶體中; 設計器的專案與草稿存於外掛私有目錄, 只經系統檔案選擇器匯入匯出, 或按使用者交出的 Uri 讀寫單個指令碼檔案; 專案目錄僅透過外掛自己的內容提供者在交給 AutoJs6 時按次授權; 匯入時會保留所選檔案的存取權限 (提供者允許時), 但只在使用者選擇 "寫回來源" 或 "從來源重新匯入" 時讀寫該檔案
-- 指令碼沙盒: 設計器的互動預覽在外掛程序內以 Rhino 直譯器執行 JavaScript 專案的指令碼, 只提供 compose, console, toast 與計時器; 不能存取 Java / Android 類別, 檔案, 網路或其他 AutoJs6 模組, 每次執行都有指令數與時長上限, 執行結果只用於畫布, 不會寫入專案
-- 備份原則: 已停用應用程式備份與裝置移轉, 外掛程式本身不持有任何需要移轉的資料
-- 佈局預覽: UI (XML) 專案的畫布由已安裝的 AutoJs6 繪製: 外掛只把 XML 片段與繫結值經 AutoJs6 的預覽服務 (受 PLUGIN 簽章權限保護) 交給它, AutoJs6 以 ui 模式的佈局器建立檢視並畫回, 不執行專案的指令碼, 也不能存取外掛的專案檔案; 該預覽執行階段出現在 AutoJs6 的執行清單中, 可隨時停止; 1.8.0 起, 對支援的 AutoJs6 (預覽契約 v3), 外掛還會交出專案檔案的唯讀 zip 副本 (資料夾專案, 或指令碼檔案旁的 res 目錄), 供佈局與執行解析資源
-- 互動預覽 (UI 專案): 開啟開關後, 外掛把指令碼文字交給 AutoJs6 的預覽服務, AutoJs6 以普通 ui 模式執行它 (與 "在 AutoJs6 中執行" 相同的引擎與指令碼權限, 副作用真實發生), 只把 ui.layout 的內容顯示在畫布上並把主控台輸出回傳; 每個專案首次開啟時需要確認, 執行出現在 AutoJs6 的執行清單中, 關閉開關, 離開設計器或從 AutoJs6 停止即結束; 指令碼不在外掛程序中執行, 外掛也不擴大指令碼的權限; 1.9.0 起 TSX 指令碼由 AutoJs6 經 TypeScript Engine 編譯後執行, 指令碼佔用主執行緒超過設定頁中的上限時由 AutoJs6 停止
-- 資料夾授權與專案 zip (1.8.0): 以內容 Uri 開啟的指令碼只在使用者於系統資料夾選擇器中選定, 且核對含有該指令碼的資料夾裡讀寫佈局檔案 (只保留該資料夾的讀寫授權); 資料夾專案以 zip 經外掛自己的內容提供者按次授予讀取權限交給 AutoJs6, AutoJs6 核對每個項目都在專案內後才解壓縮
+**掛載時提示需要 UI 模式的處理**
 
-更多資訊 (快速開始, 建置說明, 藍圖) 見專案首頁: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose
+`compose.mount` 只能在 UI 模式指令碼中使用, 在指令碼開頭加上 `'ui';` 即可; 非 UI 指令碼可以改用 `compose.floaty` 或 `compose.dialog`.
+
+**設計器執行指令碼的情形**
+
+編輯時只解析指令碼並用外掛內建的轉譯器預覽, 事件處理函式不會執行. 開啟 "互動預覽" 後, JavaScript 專案在沙箱中執行, 只能使用 compose, console, toast 與計時器, 單次執行超過約 3 秒會被停止; "UI (XML)" 專案由 AutoJs6 完整執行, 檔案, 網路等副作用會實際發生.
+
+**設計器拒絕開啟某些指令碼的原因**
+
+設計器只識別頂層的 `compose.state` 宣告與唯一的 `compose.mount`, `compose.floaty` 或 `compose.dialog` 呼叫, 其他陳述式原樣保留; 多處掛載, 根節點不是 compose 元件等結構無法對應到畫布, 會拒絕開啟並指出行列.
+
+**打包應用程式使用本外掛的條件**
+
+打包後的應用程式在執行時同樣需要裝置上安裝並啟用相容的 3-Block Compose, 啟用狀態依該應用程式單獨記錄.
+
+完整的 API 見 [AutoJs6 文件 > 3-Block Compose](https://docs.autojs6.com/#/compose), 設計器用法見 [AutoJs6 文件 > 3-Block Compose 設計器](https://docs.autojs6.com/#/composeDesigner), 其他資訊見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose).

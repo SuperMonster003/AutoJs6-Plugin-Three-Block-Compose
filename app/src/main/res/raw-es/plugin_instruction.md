@@ -1,59 +1,70 @@
-3-Block Compose es un plugin de renderizado de interfaces para AutoJs6. Los scripts declaran interfaces mediante `compose` / `$compose` del host y el plugin las renderiza dentro del proceso del host con Jetpack Compose y Material 3. La vista previa admite contenido de actividades `"ui";` y ventanas flotantes desde scripts no UI.
+3-Block Compose permite que los scripts de AutoJs6 usen interfaces de Jetpack Compose y Material 3: el script declara la interfaz mediante `compose` y el plugin la muestra como página en modo UI, ventana flotante o cuadro de diálogo. El plugin incluye además un diseñador visual y una galería de componentes, que se abren desde su icono.
 
-2.0.0 es la versión pública actual (GitHub Release, registrada en el índice oficial de complementos) y se alinea con el lanzamiento oficial de AutoJs6 6.8.0: el complemento funciona igual que 1.9.0, y las notas y la documentación indican ahora versiones de AutoJs6. Requiere AutoJs6 6.8.0 o posterior; la entrada de menú del editor "Abrir en el diseñador de 3-Block Compose", la vista previa de diseño y la vista previa interactiva de los proyectos UI (XML), la ejecución y la importación de proyectos de carpeta, y el panel de vista previa del diseño dentro del editor de AutoJs6 forman parte de la versión oficial de AutoJs6 6.8.0. Las compilaciones de prueba anteriores al lanzamiento oficial de 6.8.0 pueden carecer de parte de ello, y el complemento se adapta a lo que ofrece el AutoJs6 instalado. Los proyectos TSX y los proyectos UI en TSX del diseñador necesitan TypeScript Engine 0.7.0. El complemento ofrece páginas de UI, ventanas flotantes, el diseñador visual (proyectos Compose y UI), cinco ejemplos, la referencia de la API, la guía del diseñador y declaraciones de TypeScript. El alcance verificado de compatibilidad y rendimiento se registra en la hoja de ruta. Los iconos usan el diseño definitivo del mantenedor.
+### Primeros pasos
 
-### Uso
+1. Compruebe que este plugin está activado en el Centro de plugins de AutoJs6.
+2. Abra 3-Block Compose desde su icono y toque el botón + "Nuevo proyecto", o elija "Importar script o zip" en el menú.
+3. Seleccione un nodo en el lienzo o en "Esquema", modifíquelo en la página "Propiedades" y toque "Guardar" al terminar.
+4. En el menú de la página de edición, elija "Ejecutar en AutoJs6" para ejecutar el script, o "Abrir en el editor de AutoJs6" para seguir escribiéndolo.
 
-1. Instale AutoJs6 6.8.0 o posterior (la versión mínima que acepta el complemento es 6.8.0 / 5322)
-2. Instale el APK del complemento; abra 3-Block Compose desde el lanzador para llegar al inicio del diseñador, crear un proyecto de script o abrir la galería de componentes y los ajustes desde la barra superior
-3. Confirme en el centro de plugins de AutoJs6 que 3-Block Compose se reconoce y esta habilitado
-4. Use `compose` o `$compose` en scripts; monte actividades con `compose.mount`, o conceda al host permiso de superposición y use `compose.floaty`
-5. El menú del editor ofrece ejecutar, abrir en el editor de AutoJs6, importar a los scripts de AutoJs6, copiar y exportar; elegir 3-Block Compose desde el menú del editor de AutoJs6 (requiere AutoJs6 6.8.0 o posterior) o desde un gestor de archivos edita el archivo de script directamente
+### Funciones principales
 
-### Compatibilidad
+- **Componentes Material 3**: texto, botones, campos de entrada, listas, navegación, menús, selectores de fecha, etc., con estado, eventos y cadenas de modificadores.
+- **Varios contenedores**: `compose.mount` muestra una página en modo UI, `compose.floaty` crea una ventana flotante, `compose.dialog` muestra un cuadro de diálogo y `compose.attach` se integra en un diseño XML.
+- **Diseñador visual**: edita proyectos JavaScript, TSX y "UI (XML)", con un lienzo y las páginas "Esquema", "Propiedades", "Estado" y "Consola", y muestra los resultados de "Validación" mientras edita.
+- **Vista previa interactiva**: con "Interactuar" activado, un proyecto JavaScript se ejecuta en un entorno aislado y restringido dentro del plugin; un proyecto "UI (XML)" lo ejecuta de verdad AutoJs6 tras una confirmación la primera vez.
+- **Galería de componentes**: "Galería de componentes" muestra la vista previa y el script de los componentes por categoría, con "Copiar script" y "Ejecutar en AutoJs6".
+- **Integración con el editor**: "Abrir en el diseñador de 3-Block Compose" en el menú del editor de AutoJs6 edita directamente el script actual, y el editor carga los cambios al volver después de guardar.
+- **Proyectos**: importe scripts, archivos zip y carpetas, use "Exportar a un archivo", o entregue un proyecto a AutoJs6 con "Importar a los scripts de AutoJs6".
 
-- Version minima de AutoJs6: 6.8.0 (5322) o posterior; los hosts anteriores marcan el plugin como incompatible en el centro de plugins
-- Version de Android: 7.0 (API 24) o posterior
-- Arquitectura del procesador: arm64-v8a / armeabi-v7a / x86_64 / x86 (las cuatro integradas en el unico APK, sin elegir por arquitectura)
-- Version de Compose: incluida en el plugin (BOM 2026.09.00), independiente del runtime de Compose del host
-- Version del contrato: 2; el host y el plugin negocian la version del contrato y rechazan la carga con un error claro cuando no coincide
-- Las aplicaciones empaquetadas también requieren instalar por separado un complemento 3-Block Compose compatible, con activación/autorización propias de la aplicación; se comprueba el runtime AutoJs6 integrado, no el versionCode de la aplicación
-- Las fábricas de View se ejecutan en el hilo principal antes del renderizado. Un reemplazo inválido conserva el contenido actual; una View no puede pertenecer a dos nodos ni tomarse de otro padre. Conserva sus listeners y los recursos siguen bajo control del llamador
-- cancelable=false desactiva el cierre al volver, pulsar fuera o deslizar; el cierre explícito y la salida del script liberan el diálogo conservando las páginas y otras sesiones
-- Esta versión usa el contrato 3-Block Compose V2 y requiere AutoJs6 6.8.0 / 5322; TSX requiere TypeScript Engine 0.6.7. Los anfitriones nuevos admiten los componentes existentes de renderizadores V1; los componentes ampliados requieren V2
-- compose.memo lo proporciona AutoJs6 6.8.0 / 5323 para reutilizar fragmentos de render cuyas dependencias no cambian; este complemento no necesita actualizarse y TSX requiere TypeScript Engine 0.6.8
-- Desde 1.2.0 las clases del contrato (org.autojs.plugin.compose.api) se empaquetan con el complemento para su proceso independiente; dentro de AutoJs6 el host proporciona las mismas clases y la copia del complemento queda oculta
-- El diseñador se ejecuta en el proceso propio del complemento y no depende de AutoJs6; ejecutar, abrir en el editor de AutoJs6 e importar al directorio de scripts de AutoJs6 requieren AutoJs6 instalado, y la entrada de menú del editor "Abrir en el diseñador de 3-Block Compose" requiere AutoJs6 6.8.0 o posterior
-- Los proyectos TSX del diseñador necesitan TypeScript Engine 0.7.0 o posterior (que ofrece el servicio de análisis de árbol sintáctico), y al ejecutarlos AutoJs6 los compila con TypeScript Engine; sin él, o con una versión anterior, un proyecto TSX se abre como código fuente de solo lectura que se puede ver y copiar
-- Ejecutar el script en la vista previa interactiva del diseñador requiere Android 8.0 (API 26) o posterior, porque el Date de JavaScript del entorno aislado se basa en java.time; con Android anterior, un proyecto JavaScript se previsualiza como un proyecto TSX
-- La vista previa de diseño de los proyectos UI (XML) necesita AutoJs6 6.8.0 o posterior (el complemento comprueba la presencia del servicio de vista previa, no un número de versión); desde Android 11 (API 30) el lienzo incrusta las vistas reales que dibuja AutoJs6, las versiones anteriores muestran una instantánea de mapa de bits; sin el servicio un proyecto UI sigue siendo editable y el lienzo indica el motivo
-- La vista previa interactiva de los proyectos UI (XML) necesita AutoJs6 6.8.0 o posterior y Android 13 (API 33) o posterior; en Android 13 - 14 los campos de entrada del lienzo no reciben teclado, desde Android 15 sí; si no se cumplen las condiciones el interruptor se oculta, la fila sobre el lienzo explica el motivo y queda "Ejecutar en AutoJs6"
-- Proyectos UI con archivos de diseño (1.8.0): las vistas previas que usan los archivos del proyecto (recursos de res/, archivos de diseño) y ejecutar o importar proyectos de carpeta en AutoJs6 necesitan AutoJs6 6.8.0 o posterior; en versiones anteriores los dos destinos cambian por un aviso
-- Nuevas funciones de la vista previa interactiva (1.9.0): los diálogos dentro del lienzo, el botón de la tecla Atrás, la pausa y la reanudación, los colores de la barra de estado y el límite de ocupación del hilo principal necesitan AutoJs6 6.8.0 o posterior; ejecutar proyectos UI en TSX en la vista previa interactiva necesita además TypeScript Engine 0.7.0 o posterior, y sin él se puede usar "Ejecutar en AutoJs6"
-- Desde AutoJs6 6.8.0 el propio editor puede mostrar la vista previa del diseño de los scripts en modo ui (el interruptor "Vista previa" de la barra de herramientas; tocar un control salta a su línea en el código), sin este complemento; con este complemento 1.2.0 o posterior instalado, el panel de vista previa y el menú "Más" del editor ofrecen "Abrir en el diseñador de 3-Block Compose"
+### Uso en scripts
+
+Un script en modo UI guarda el estado con `compose.state` y pasa una función de renderizado a `compose.mount`; la interfaz se actualiza cuando cambia el estado:
+
+```js
+'ui';
+
+let count = compose.state(0);
+compose.mount(function () {
+    return compose.Column({padding: 16},
+        compose.Text({key: 'count', text: 'Count: ' + count.value}),
+        compose.Button({key: 'increment', onClick: function () {
+            count.value++;
+        }}, 'Increment'));
+});
+```
+
+- Un script sin modo UI puede crear una ventana flotante con `compose.floaty` después de conceder a AutoJs6 el permiso de ventana flotante; sin él, la llamada informa `PERMISSION_REQUIRED` y no abre la página de permisos.
+- Los archivos `.tsx` pueden describir la interfaz con etiquetas TSX, lo que requiere el plugin TypeScript Engine; los scripts `.js` normales no lo necesitan.
+- En Bun, use `host.compose` tras activar `ui.compose` en la página de ajustes del plugin Bun Runtime.
+
+### Requisitos
+
+- Android 7.0 o posterior, AutoJs6 6.8.0 o posterior.
+- Los proyectos TSX del diseñador requieren TypeScript Engine 0.7.0 o posterior; sin él se abren como código fuente de solo lectura.
+- Ejecutar un proyecto JavaScript en la vista previa interactiva requiere Android 8.0 o posterior; la vista previa interactiva de un proyecto "UI (XML)" requiere Android 13 o posterior, y los campos de entrada del lienzo solo reciben el teclado a partir de Android 15.
+- El diseñador puede editar proyectos sin AutoJs6; ejecutar, abrir en el editor de AutoJs6 y la vista previa del diseño requieren tener AutoJs6 instalado.
 
 ### Preguntas frecuentes
 
-- Como se ejecutan los ejemplos de la galería? "Ejecutar en AutoJs6" entrega el script al AutoJs6 instalado; la galería solo muestra vistas previas y código y nunca ejecuta scripts
-- Puede el diseñador abrir cualquier script? Solo interpreta las declaraciones `compose.state` de nivel superior y la única llamada `compose.mount` / `floaty` / `dialog`; el resto de sentencias se conserva tal cual. Las formas que no puede asignar (una raíz que no es una fábrica compose, varias llamadas de montaje, una función de renderizado sin return) se rechazan con línea y columna. En los proyectos TSX, las etiquetas `compose.X` / `compose:X` son nodos editables, las demás etiquetas y las expresiones `{}` se conservan tal cual, y las etiquetas XML y los atributos de propagación se rechazan
-- El diseñador ejecuta scripts? Solo en la vista previa interactiva. Al editar solo los analiza (JavaScript con el analizador Rhino, TSX con el servicio de análisis de TypeScript Engine) y los previsualiza con el renderizador propio del complemento; los controladores de eventos no se ejecutan y el state muestra su valor inicial o un valor de vista previa fijado en el panel Estado. Con Interactuar activado, el script de un proyecto JavaScript se ejecuta dentro del complemento en un entorno aislado restringido (Android 8.0 o posterior): solo dispone de compose, console, toast y temporizadores, no puede acceder a clases de Java / Android, archivos, la red ni otros módulos de AutoJs6, se detiene cuando una ejecución dura más de unos 3 segundos y solo cambia el lienzo, nunca el proyecto. Un proyecto TSX (o cualquier proyecto con Android anterior a 8.0) no ejecuta su script; los controles vinculados a un state solo cambian su valor de vista previa. La ejecución real corresponde a AutoJs6. El lienzo de un proyecto UI (XML) solo lo compone el servicio de vista previa de AutoJs6 (crea y dibuja las vistas) sin ejecutar el script del proyecto; los valores `{{ }}` provienen de las declaraciones literales de nivel superior del script (evaluadas en el entorno aislado) o de las sustituciones del panel Enlaces. Desde 1.7.0 la vista previa interactiva de un proyecto UI (XML) es distinta: con el interruptor activado, AutoJs6 ejecuta todo el script de verdad, igual que "Ejecutar en AutoJs6" (sin los límites del sandbox, los efectos secundarios ocurren de verdad, cada proyecto pregunta una vez antes de su primera ejecución), y solo su contenido de ui.layout se muestra en el lienzo; el resultado sigue sin escribirse en el proyecto; desde 1.9.0, los proyectos UI en TSX también se ejecutan así (AutoJs6 los compila primero con TypeScript Engine)
-- Por qué falta `compose`? El objeto global lo proporciona la compilación local compatible del host; instalar solo el APK del plugin no lo añade
-- Hay que desinstalar otros plugins de interfaz? No, 3-Block Compose no interfiere con el modulo `ui` existente ni con otros plugins
-- Qué ocurre si cambia el complemento? Actualizarlo, desinstalarlo o desactivarlo cierra las sesiones activas e informa del error correspondiente; un complemento compatible y activado permite volver a montar
-- Qué requieren las ventanas flotantes? Conceda permiso de superposición al host y llame a `window.requestFocus()` antes de escribir. Si HyperOS no muestra la ventana, vuelva al escritorio. La falta de permiso devuelve PERMISSION_REQUIRED sin abrir automáticamente una solicitud de autorización
-- Se puede usar TSX o cualquier función Compose? TSX admite las fábricas Compose documentadas con el host y TypeScript Engine correspondientes. No admite funciones Kotlin Composable arbitrarias ni componentes TSX personalizados
-- Se pierde el estado al girar? El host actual gestiona los cambios normales de orientación sin reemplazar el motor de scripts. La recreación o destrucción real de la Activity cierra el motor y sus sesiones; el estado de negocio no se restaura automáticamente
-- Cómo encuentran los selectores los componentes? testTag se expone como ID original sin prefijo de paquete. id/testTag y desc/contentDescription son distintos; el texto de Button puede ser un hijo, por lo que debe seguir parent() hasta un ancestro pulsable cuando haga falta
+**Motivos por los que las llamadas a `compose` informan un error**
 
-### Permisos y seguridad
+`compose` lo proporciona AutoJs6 y lo renderiza este plugin. Las llamadas fallan cuando este plugin no está instalado, está desactivado o no es compatible con AutoJs6; active o actualice este plugin en el Centro de plugins y vuelva a ejecutar el script, o compruébelo antes con `compose.isAvailable()`.
 
-- Protección de componentes: la Wake Activity y el servicio INFO están protegidos por el permiso de firma `org.autojs.permission.PLUGIN`, de modo que solo el host AutoJs6 puede acceder a ellos; el editor del diseñador es un componente exportado sin permiso que solo acepta el Uri de un documento de script entregado por el usuario, y la lectura y escritura se limitan a ese Uri
-- Comportamiento en segundo plano: el complemento no tiene servicios residentes ni tareas programadas y solo recibe una difusión del sistema al actualizarse, para normalizar sus componentes de icono del lanzador; no consume nada mientras el host no lo carga y ni el diseñador ni la galería están abiertos
-- Límite de datos: el renderizador nunca lee ni escribe datos de scripts ni archivos del usuario, y el estado de la interfaz solo existe en la memoria del proceso del host; los proyectos y borradores del diseñador viven en el directorio privado del complemento, se importan y exportan solo mediante el selector de documentos del sistema, o leen y escriben un único archivo de script mediante un Uri entregado por el usuario; el directorio de proyectos se comparte solo a través del proveedor de contenido propio del complemento, por solicitud, al entregar un proyecto a AutoJs6; una importación conserva el acceso al archivo elegido cuando su proveedor lo permite, pero ese archivo solo se lee o escribe cuando el usuario elige "Escribir de vuelta en el origen" o "Volver a importar desde el origen"
-- Entorno aislado de scripts: la vista previa interactiva del diseñador ejecuta el script de un proyecto JavaScript dentro del complemento con el intérprete de Rhino. Solo ofrece compose, console, toast y temporizadores; las clases de Java / Android, los archivos, la red y los demás módulos de AutoJs6 quedan fuera de su alcance, cada ejecución tiene límites de instrucciones y de tiempo, y lo que hace se queda en el lienzo: el proyecto nunca se escribe
-- Politica de copias de seguridad: la copia de seguridad de la aplicacion y la transferencia entre dispositivos estan deshabilitadas, y el plugin no guarda datos que migrar
-- Vista previa de diseño: el lienzo de un proyecto UI (XML) lo dibuja el AutoJs6 instalado: el complemento solo le entrega el fragmento XML y los valores de enlace a través del servicio de vista previa de AutoJs6 (protegido por el permiso de firma PLUGIN), AutoJs6 crea las vistas con su inflador de diseños del modo ui y las dibuja de vuelta, no ejecuta ningún script del proyecto y no puede acceder a los archivos de proyecto del complemento; ese tiempo de ejecución de vista previa aparece en la lista de ejecución de AutoJs6 y puede detenerse en cualquier momento; desde 1.8.0, con un AutoJs6 que los acepte (contrato de vista previa v3), el complemento también entrega una copia zip de solo lectura de los archivos del proyecto (un proyecto de carpeta, o la carpeta res/ junto a un archivo de script) para que el diseño y la ejecución resuelvan sus recursos
-- Vista previa interactiva (proyectos UI): con el interruptor activado, el complemento entrega el texto del script al servicio de vista previa de AutoJs6 y AutoJs6 lo ejecuta como un script normal en modo ui (el mismo motor y los mismos permisos de script que "Ejecutar en AutoJs6", los efectos secundarios ocurren de verdad), muestra solo su contenido de ui.layout en el lienzo y devuelve la salida de consola; cada proyecto pregunta una vez antes de su primera ejecución, la ejecución aparece en la lista de ejecución de AutoJs6 y termina al apagar el interruptor, salir del diseñador o detenerla desde AutoJs6; el script no se ejecuta en el proceso del complemento y el complemento no amplía sus permisos; desde 1.9.0, AutoJs6 compila los scripts TSX con TypeScript Engine antes de ejecutarlos y detiene un script que ocupa el hilo principal más tiempo que el límite de la página de ajustes
-- Acceso a carpetas y zip de proyecto (1.8.0): un script abierto mediante un Uri de contenido solo lee y escribe archivos de diseño en la carpeta que el usuario elige en el selector de carpetas del sistema, tras comprobar que el script está en ella (el acceso de lectura y escritura se conserva solo para esa carpeta); los proyectos de carpeta llegan a AutoJs6 como zip a través del proveedor de contenido del complemento con un permiso de lectura por solicitud, y AutoJs6 solo lo descomprime tras comprobar que cada entrada queda dentro del proyecto
+**Casos en que el montaje pide el modo UI**
 
-Mas informacion (inicio rapido, notas de compilacion, hoja de ruta) en la pagina del proyecto: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose
+`compose.mount` solo funciona en scripts en modo UI; añada `'ui';` al principio del script. Un script sin modo UI puede usar `compose.floaty` o `compose.dialog` en su lugar.
+
+**Casos en que el diseñador ejecuta scripts**
+
+Al editar, el diseñador solo analiza el script y lo previsualiza con el renderizador del plugin; los manejadores de eventos no se ejecutan. Con "Interactuar" activado, un proyecto JavaScript se ejecuta en un entorno aislado que solo ofrece compose, console, toast y temporizadores, y una ejecución de más de unos 3 segundos se detiene; un proyecto "UI (XML)" lo ejecuta completo AutoJs6, así que los efectos como el acceso a archivos o a la red ocurren de verdad.
+
+**Motivos por los que el diseñador se niega a abrir algunos scripts**
+
+El diseñador solo reconoce las declaraciones `compose.state` de nivel superior y una única llamada a `compose.mount`, `compose.floaty` o `compose.dialog`, y conserva las demás sentencias tal cual. Las estructuras que no corresponden al lienzo, como varios montajes o una raíz que no es un componente compose, se rechazan indicando la línea y la columna.
+
+**Uso de este plugin en aplicaciones empaquetadas**
+
+Una aplicación empaquetada también necesita, al ejecutarse, un 3-Block Compose compatible instalado y activado en el dispositivo, y su estado de activación se registra por separado para esa aplicación.
+
+Consulte [Documentación de AutoJs6 > 3-Block Compose](https://docs.autojs6.com/#/compose) para la API completa, [Documentación de AutoJs6 > Diseñador de 3-Block Compose](https://docs.autojs6.com/#/composeDesigner) para el diseñador, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) para más información.
