@@ -158,7 +158,7 @@ internal class SettingsActivity : StandaloneActivity() {
             ) { index -> if (saveAppearance(preferences.copy(darkMode = AppearancePreferences.DARK_MODES[index]))) dialog = null }
             Dialog.THEME_COLOR -> ThemeColorDialog(
                 current = preferences.color,
-                hostColor = HostAppearanceReader.cached()?.primary ?: AppearancePreferences.DEFAULT_COLOR,
+                hostColor = HostAppearanceReader.cached(this@SettingsActivity)?.primary ?: AppearancePreferences.DEFAULT_COLOR,
                 palette = palette,
                 onDismiss = { dialog = null },
             ) { color -> if (saveAppearance(preferences.copy(color = color))) dialog = null }

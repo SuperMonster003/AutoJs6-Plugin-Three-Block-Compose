@@ -5,6 +5,12 @@
   "changelog_label_improvement": "개선",
   "changelog_label_dependency": "의존성",
   "$data": {
+    "v2.0.1": {
+      "released_date": "2026/11/21",
+      "fix": [
+        "모양이 AutoJs6를 따르고 시스템 언어나 다크 모드가 AutoJs6와 다를 때, 플러그인 화면을 열거나 화면으로 돌아올 때, 또는 설정에서 모양을 바꾼 뒤 화면이 잠시 시스템 언어와 다크 모드로 표시되던 (검은 화면이 한 번 깜박이는 등) 문제"
+      ]
+    },
     "v2.0.0": {
       "released_date": "2026/11/05",
       "hint": [

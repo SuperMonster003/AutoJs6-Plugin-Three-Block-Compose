@@ -28,7 +28,7 @@ internal abstract class StandaloneActivity : ComponentActivity() {
     private var refreshGeneration = 0
 
     override fun attachBaseContext(newBase: Context) {
-        appearance = AppearancePreferences.resolve(newBase, HostAppearanceReader.cached())
+        appearance = AppearancePreferences.resolve(newBase, HostAppearanceReader.cached(newBase))
         super.attachBaseContext(appearance.wrap(newBase))
     }
 
@@ -46,7 +46,7 @@ internal abstract class StandaloneActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached()))
+        applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached(this)))
         val expected = ++refreshGeneration
         val owner = WeakReference(this)
         val application = applicationContext
@@ -54,7 +54,7 @@ internal abstract class StandaloneActivity : ComponentActivity() {
             val snapshot = HostAppearanceReader.read(application)
             main.post {
                 owner.get()?.takeIf { !it.isFinishing && !it.isDestroyed && it.refreshGeneration == expected }?.let { activity ->
-                    HostAppearanceReader.accept(snapshot)
+                    HostAppearanceReader.accept(application, snapshot)
                     activity.applyAppearance(AppearancePreferences.resolve(application, snapshot))
                 }
             }
@@ -73,11 +73,11 @@ internal abstract class StandaloneActivity : ComponentActivity() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached()), configurationChanged = true)
+        applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached(this)), configurationChanged = true)
     }
 
     /** Called by the settings screen after a confirmed change; the current page redraws in place. */
-    internal fun refreshAppearance() = applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached()))
+    internal fun refreshAppearance() = applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached(this)))
 
     @Suppress("DEPRECATION")
     private fun applyAppearance(next: HostAppearance, configurationChanged: Boolean = false) {

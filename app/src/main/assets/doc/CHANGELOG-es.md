@@ -4,6 +4,12 @@
 
 ******
 
+# v2.0.1
+
+###### 2026/11/21
+
+* `Correccion` Problema por el que, con la apariencia siguiendo a AutoJs6 y un idioma o modo oscuro del sistema distintos de los de AutoJs6, las pantallas se mostraban a veces un instante con el idioma y el modo oscuro del sistema (por ejemplo, un destello negro) al abrir una pantalla del complemento o volver a ella, o tras cambiar la apariencia en los ajustes
+
 # v2.0.0
 
 ###### 2026/11/05

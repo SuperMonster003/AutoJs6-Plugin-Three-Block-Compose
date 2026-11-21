@@ -4,6 +4,12 @@
 
 ******
 
+# v2.0.1
+
+###### 2026/11/21
+
+* `Correction` Problème où, l'apparence suivant AutoJs6 avec une langue ou un mode sombre du système différents de ceux d'AutoJs6, les écrans s'affichaient parfois un instant dans la langue et le mode sombre du système (par exemple un flash noir) à l'ouverture d'un écran du plugin ou au retour sur celui-ci, ou après un changement d'apparence dans les paramètres
+
 # v2.0.0
 
 ###### 2026/11/05
