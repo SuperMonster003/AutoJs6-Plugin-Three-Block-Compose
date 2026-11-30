@@ -1,5 +1,6 @@
 package io.github.supermonster003.autojs6.plugin.three.block.compose.app
 
+import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
@@ -14,7 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
 import java.lang.ref.WeakReference
+import java.util.Locale
 
 /**
  * Base of the plugin's own screens (roadmap F.5). They run in the plugin process without any host class
@@ -27,7 +30,21 @@ internal abstract class StandaloneActivity : ComponentActivity() {
         private set
     private var refreshGeneration = 0
 
+    /**
+     * The configuration of the process reaches the application after the page got its own and sets the resources of the
+     * page back to the appearance it was created with; it also carries the system's night mode once the recorded one changed.
+     */
+    private val processConfiguration = object : ComponentCallbacks {
+        override fun onConfigurationChanged(newConfig: Configuration) {
+            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) applyIfStale()
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun onLowMemory() = Unit
+    }
+
     override fun attachBaseContext(newBase: Context) {
+        ApplicationNightModeSync.sync(newBase)
         appearance = AppearancePreferences.resolve(newBase, HostAppearanceReader.cached(newBase))
         super.attachBaseContext(appearance.wrap(newBase))
     }
@@ -35,6 +52,7 @@ internal abstract class StandaloneActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         applyWindowAppearance()
         super.onCreate(savedInstanceState)
+        application.registerComponentCallbacks(processConfiguration)
         setContent {
             val palette = StandalonePalette.resolve(appearance)
             MaterialTheme(colorScheme = palette.colorScheme()) { Content(palette) }
@@ -46,7 +64,7 @@ internal abstract class StandaloneActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached(this)))
+        applyIfStale()
         val expected = ++refreshGeneration
         val owner = WeakReference(this)
         val application = applicationContext
@@ -68,6 +86,7 @@ internal abstract class StandaloneActivity : ComponentActivity() {
 
     override fun onDestroy() {
         refreshGeneration++
+        application.unregisterComponentCallbacks(processConfiguration)
         super.onDestroy()
     }
 
@@ -79,8 +98,20 @@ internal abstract class StandaloneActivity : ComponentActivity() {
     /** Called by the settings screen after a confirmed change; the current page redraws in place. */
     internal fun refreshAppearance() = applyAppearance(AppearancePreferences.resolve(this, HostAppearanceReader.cached(this)))
 
+    /** Applies the appearance when it changed or when the resources of the page no longer carry it. */
+    private fun applyIfStale() {
+        val next = AppearancePreferences.resolve(this, HostAppearanceReader.cached(this))
+        val current = resources.configuration
+        val dark = current.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        val stale = dark != next.dark || current.locales[0] != Locale.forLanguageTag(next.language)
+        applyAppearance(next, configurationChanged = stale)
+    }
+
     @Suppress("DEPRECATION")
     private fun applyAppearance(next: HostAppearance, configurationChanged: Boolean = false) {
+        // Also for an unchanged appearance, see ApplicationNightModeSync.pending: a changed record comes back as a
+        // configuration change, which redraws the page with the system's night mode.
+        ApplicationNightModeSync.sync(this)
         if (!configurationChanged && appearance == next) return
         appearance = next
         // attachBaseContext created a private configuration context; the application and system resources
