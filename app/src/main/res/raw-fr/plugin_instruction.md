@@ -67,4 +67,4 @@ Le concepteur ne reconnaît que les déclarations `compose.state` de premier niv
 
 Une application empaquetée a aussi besoin, à l'exécution, d'un 3-Block Compose compatible installé et activé sur l'appareil, et son état d'activation est enregistré séparément pour cette application.
 
-L'API complète est décrite dans [Documentation AutoJs6 > 3-Block Compose](https://docs.autojs6.com/#/compose), le concepteur dans [Documentation AutoJs6 > Concepteur 3-Block Compose](https://docs.autojs6.com/#/composeDesigner); les autres informations se trouvent sur la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose).
+L'API complète est décrite dans [Documentation AutoJs6 > 3-Block Compose](https://supermonster003.github.io/AutoJs6-Documentation/#/compose), le concepteur dans [Documentation AutoJs6 > Concepteur 3-Block Compose](https://supermonster003.github.io/AutoJs6-Documentation/#/composeDesigner); les autres informations se trouvent sur la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose).

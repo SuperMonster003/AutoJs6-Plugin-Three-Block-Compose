@@ -352,7 +352,7 @@ README, 플러그인 센터 설명, 변경 로그는 모두 `.readme`와 `.chang
 ******
 
 - AutoJs6 프로젝트: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 문서: https://docs.autojs6.com
-- compose 모듈 문서: https://docs.autojs6.com/#/compose
+- AutoJs6 문서: https://supermonster003.github.io/AutoJs6-Documentation
+- compose 모듈 문서: https://supermonster003.github.io/AutoJs6-Documentation/#/compose
 - Jetpack Compose: https://developer.android.com/compose
 - 서드파티 고지: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose/blob/master/THIRD_PARTY_NOTICES.md

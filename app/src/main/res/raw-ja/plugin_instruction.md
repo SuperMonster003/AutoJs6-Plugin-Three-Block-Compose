@@ -67,4 +67,4 @@ compose.mount(function () {
 
 パッケージ化したアプリも, 実行時に互換性のある 3-Block Compose が端末にインストールされ有効になっている必要があり, 有効状態はそのアプリごとに記録されます.
 
-API の詳細は [AutoJs6 ドキュメント > 3-Block Compose](https://docs.autojs6.com/#/compose) を, デザイナーの使い方は [AutoJs6 ドキュメント > 3-Block Compose デザイナー](https://docs.autojs6.com/#/composeDesigner) を, その他の情報は [プロジェクトホームページ](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) を参照してください.
+API の詳細は [AutoJs6 ドキュメント > 3-Block Compose](https://supermonster003.github.io/AutoJs6-Documentation/#/compose) を, デザイナーの使い方は [AutoJs6 ドキュメント > 3-Block Compose デザイナー](https://supermonster003.github.io/AutoJs6-Documentation/#/composeDesigner) を, その他の情報は [プロジェクトホームページ](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) を参照してください.

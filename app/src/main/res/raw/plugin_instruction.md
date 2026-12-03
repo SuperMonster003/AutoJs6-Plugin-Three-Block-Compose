@@ -67,4 +67,4 @@ The designer recognizes only top-level `compose.state` declarations and a single
 
 A packaged app also needs a compatible 3-Block Compose installed and enabled on the device at run time, and its enabled state is recorded separately for that app.
 
-See [AutoJs6 documentation > 3-Block Compose](https://docs.autojs6.com/#/compose) for the full API, [AutoJs6 documentation > 3-Block Compose designer](https://docs.autojs6.com/#/composeDesigner) for the designer, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) for other information.
+See [AutoJs6 documentation > 3-Block Compose](https://supermonster003.github.io/AutoJs6-Documentation/#/compose) for the full API, [AutoJs6 documentation > 3-Block Compose designer](https://supermonster003.github.io/AutoJs6-Documentation/#/composeDesigner) for the designer, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) for other information.

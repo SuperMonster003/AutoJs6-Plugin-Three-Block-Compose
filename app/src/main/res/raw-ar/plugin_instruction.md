@@ -67,4 +67,4 @@ compose.mount(function () {
 
 يحتاج التطبيق المحزم أيضا عند تشغيله إلى ⁨3-Block Compose⁩ متوافق مثبت ومفعل على الجهاز, وتسجل حالة التفعيل لذلك التطبيق بشكل منفصل.
 
-راجع [وثائق AutoJs6 > ⁨3-Block Compose⁩](https://docs.autojs6.com/#/compose) للواجهة البرمجية الكاملة, و [وثائق AutoJs6 > مصمم ⁨3-Block Compose⁩](https://docs.autojs6.com/#/composeDesigner) للمصمم, و [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) لمعلومات أخرى.
+راجع [وثائق AutoJs6 > ⁨3-Block Compose⁩](https://supermonster003.github.io/AutoJs6-Documentation/#/compose) للواجهة البرمجية الكاملة, و [وثائق AutoJs6 > مصمم ⁨3-Block Compose⁩](https://supermonster003.github.io/AutoJs6-Documentation/#/composeDesigner) للمصمم, و [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) لمعلومات أخرى.

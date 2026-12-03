@@ -67,4 +67,4 @@ El diseñador solo reconoce las declaraciones `compose.state` de nivel superior 
 
 Una aplicación empaquetada también necesita, al ejecutarse, un 3-Block Compose compatible instalado y activado en el dispositivo, y su estado de activación se registra por separado para esa aplicación.
 
-Consulte [Documentación de AutoJs6 > 3-Block Compose](https://docs.autojs6.com/#/compose) para la API completa, [Documentación de AutoJs6 > Diseñador de 3-Block Compose](https://docs.autojs6.com/#/composeDesigner) para el diseñador, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) para más información.
+Consulte [Documentación de AutoJs6 > 3-Block Compose](https://supermonster003.github.io/AutoJs6-Documentation/#/compose) para la API completa, [Documentación de AutoJs6 > Diseñador de 3-Block Compose](https://supermonster003.github.io/AutoJs6-Documentation/#/composeDesigner) para el diseñador, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose) para más información.

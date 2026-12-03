@@ -67,4 +67,4 @@ compose.mount(function () {
 
 打包后的应用在运行时同样需要设备上安装并启用兼容的 3-Block Compose, 启用状态按该应用单独记录.
 
-完整的 API 见 [AutoJs6 文档 > 3-Block Compose](https://docs.autojs6.com/#/compose), 设计器用法见 [AutoJs6 文档 > 3-Block Compose 设计器](https://docs.autojs6.com/#/composeDesigner), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose).
+完整的 API 见 [AutoJs6 文档 > 3-Block Compose](https://supermonster003.github.io/AutoJs6-Documentation/#/compose), 设计器用法见 [AutoJs6 文档 > 3-Block Compose 设计器](https://supermonster003.github.io/AutoJs6-Documentation/#/composeDesigner), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose).

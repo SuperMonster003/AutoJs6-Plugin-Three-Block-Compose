@@ -352,7 +352,7 @@ README, 外掛程式中心說明與更新日誌均由 `.readme` 與 `.changelog`
 ******
 
 - AutoJs6 專案首頁: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 文件: https://docs.autojs6.com
-- compose 模組文件: https://docs.autojs6.com/#/compose
+- AutoJs6 文件: https://supermonster003.github.io/AutoJs6-Documentation
+- compose 模組文件: https://supermonster003.github.io/AutoJs6-Documentation/#/compose
 - Jetpack Compose: https://developer.android.com/compose
 - 第三方聲明: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose/blob/master/THIRD_PARTY_NOTICES.md

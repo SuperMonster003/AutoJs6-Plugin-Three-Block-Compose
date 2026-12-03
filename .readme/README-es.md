@@ -352,7 +352,7 @@ Este proyecto se publica bajo la [Mozilla Public License 2.0](https://github.com
 ******
 
 - Proyecto AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- Documentacion de AutoJs6: https://docs.autojs6.com
-- Documentacion del modulo compose: https://docs.autojs6.com/#/compose
+- Documentacion de AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Documentacion del modulo compose: https://supermonster003.github.io/AutoJs6-Documentation/#/compose
 - Jetpack Compose: https://developer.android.com/compose
 - Avisos de terceros: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose/blob/master/THIRD_PARTY_NOTICES.md

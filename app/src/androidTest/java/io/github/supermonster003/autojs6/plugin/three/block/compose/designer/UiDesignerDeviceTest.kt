@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Instrumentation
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.PatternMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
@@ -249,11 +250,16 @@ internal class UiDesignerDeviceTest {
             list.performScrollToNode(finish)
             rule.onNode(finish).assert(hasText(finishText, substring = true))
             // A tap hands the documentation section to a browser; the monitor answers instead of launching one.
+            // The documentation lives under supermonster003.github.io/AutoJs6-Documentation; while the old custom
+            // domain is still attached the new address redirects to docs.autojs6.com, so either address counts.
             val instrumentation = InstrumentationRegistry.getInstrumentation()
             val browser = IntentFilter(Intent.ACTION_VIEW).apply {
                 addCategory(Intent.CATEGORY_BROWSABLE)
                 addDataScheme("https")
+                addDataAuthority("supermonster003.github.io", null)
                 addDataAuthority("docs.autojs6.com", null)
+                addDataPath("/AutoJs6-Documentation", PatternMatcher.PATTERN_PREFIX)
+                addDataPath("/", PatternMatcher.PATTERN_LITERAL)
             }
             val monitor = instrumentation.addMonitor(browser, Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null), true)
             try {

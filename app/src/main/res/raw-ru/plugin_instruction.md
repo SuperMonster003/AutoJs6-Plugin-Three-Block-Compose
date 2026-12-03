@@ -67,4 +67,4 @@ compose.mount(function () {
 
 Упакованному приложению при работе тоже нужен совместимый 3-Block Compose, установленный и включенный на устройстве, а состояние включения для этого приложения хранится отдельно.
 
-Полный API описан в [документации AutoJs6 > 3-Block Compose](https://docs.autojs6.com/#/compose), работа с дизайнером - в [документации AutoJs6 > Дизайнер 3-Block Compose](https://docs.autojs6.com/#/composeDesigner), другие сведения см. на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose).
+Полный API описан в [документации AutoJs6 > 3-Block Compose](https://supermonster003.github.io/AutoJs6-Documentation/#/compose), работа с дизайнером - в [документации AutoJs6 > Дизайнер 3-Block Compose](https://supermonster003.github.io/AutoJs6-Documentation/#/composeDesigner), другие сведения см. на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose).

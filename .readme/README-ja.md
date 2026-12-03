@@ -352,7 +352,7 @@ README, プラグインセンターの説明, 更新履歴はすべて `.readme`
 ******
 
 - AutoJs6 プロジェクト: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 ドキュメント: https://docs.autojs6.com
-- compose モジュールのドキュメント: https://docs.autojs6.com/#/compose
+- AutoJs6 ドキュメント: https://supermonster003.github.io/AutoJs6-Documentation
+- compose モジュールのドキュメント: https://supermonster003.github.io/AutoJs6-Documentation/#/compose
 - Jetpack Compose: https://developer.android.com/compose
 - サードパーティ通知: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose/blob/master/THIRD_PARTY_NOTICES.md

@@ -352,7 +352,7 @@ README, описание для центра плагинов и журнал и
 ******
 
 - Проект AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- Документация AutoJs6: https://docs.autojs6.com
-- Документация модуля compose: https://docs.autojs6.com/#/compose
+- Документация AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Документация модуля compose: https://supermonster003.github.io/AutoJs6-Documentation/#/compose
 - Jetpack Compose: https://developer.android.com/compose
 - Уведомления о сторонних компонентах: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose/blob/master/THIRD_PARTY_NOTICES.md

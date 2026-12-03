@@ -352,7 +352,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - مشروع AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- وثائق AutoJs6: https://docs.autojs6.com
-- وثائق وحدة compose: https://docs.autojs6.com/#/compose
+- وثائق AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- وثائق وحدة compose: https://supermonster003.github.io/AutoJs6-Documentation/#/compose
 - Jetpack Compose: https://developer.android.com/compose
 - إشعارات الأطراف الثالثة: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Block-Compose/blob/master/THIRD_PARTY_NOTICES.md

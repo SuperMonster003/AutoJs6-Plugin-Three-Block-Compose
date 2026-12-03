@@ -38,7 +38,7 @@ object PreviewDifferences {
      * The docs site section that lists the differences: the `composeDesigner` page, heading "Preview Differences"
      * after its Chinese title; the id is the Docsify slug of that heading, percent-encoded.
      */
-    const val DOCS_URL = "https://docs.autojs6.com/#/composeDesigner?id=%E9%A2%84%E8%A7%88%E5%B7%AE%E5%BC%82-preview-differences"
+    const val DOCS_URL = "https://supermonster003.github.io/AutoJs6-Documentation/#/composeDesigner?id=%E9%A2%84%E8%A7%88%E5%B7%AE%E5%BC%82-preview-differences"
 
     /** [differences] without those the host closes with one of its [capabilities]. */
     fun visible(differences: List<PreviewDifference>, capabilities: Set<PreviewCapability>): List<PreviewDifference> =

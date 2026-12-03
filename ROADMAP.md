@@ -2,7 +2,7 @@
 
 本文是 `AutoJs6-Plugin-Compose-UI` (显示名 `Compose UI`; 以 Jetpack Compose + Material 3 为 AutoJs6 脚本提供一套声明式界面 API, 脚本侧全局对象 `compose`) 的可执行状态表.
 以 2026-10-02 的宿主本地代码快照 (`AutoJs6 master@77b5a3b0c5`, `VERSION_NAME=6.8.0`, `VERSION_BUILD=5307`, 6.8.0 尚未正式发布), 平台版本插件 `1.8.3`, Compose BOM `2026.09.00` (Compose 1.12 系列, 2026-09-09 发布, 要求 compileSdk 37 与 AGP 9.1.1+) 为起点, 每个条目均可独立 Check 并落地, 后续会话按阶段逐步推进.
-历史议题 _[`issue #84`](http://issues.autojs6.com/84)_ (2023-06, aiselp) 是纯提案, 曾以 "无法支持" 关闭; 本路线图以 "脚本描述界面, 预编译 Kotlin 渲染" 的形态重新立项, 不尝试让 Rhino 直接调用 `@Composable` 函数.
+历史议题 _[`issue #84`](https://github.com/SuperMonster003/AutoJs6/issues/84)_ (2023-06, aiselp) 是纯提案, 曾以 "无法支持" 关闭; 本路线图以 "脚本描述界面, 预编译 Kotlin 渲染" 的形态重新立项, 不尝试让 Rhino 直接调用 `@Composable` 函数.
 
 使用方式:
 
@@ -1135,7 +1135,7 @@ NavigationBar / NavigationRail / NavigationDrawer / TabRow / ModalBottomSheet / 
 - 宿主快照 `77b5a3b0c5` 的锚点见第 3 节; ImGui 插件 (`D:/idea-projects/AutoJs6-Plugin-ImGui`) 为进程内插件装载与 INFO 注册的现成实现; Readium EPUB Reader 插件为进程外 Activity + Binder 会话的实现 (E.2 参考); 3-Shell Terminal / Angus Mail 为路线图, AGENTS, 锁文件与 CI 的格式参考; 3-Setup Installer 为无原生库的骨架参考.
 - 规范: `D:/idea-projects/AUTOJS6_PLUGIN_NEW_REPO_AGENTS.md`, `AUTOJS6_PLUGIN_BLACK_N_WHITE_ADAPTIVE_ICON_AGENTS.md`; `AUTOJS6_PLUGIN_STANDALONE_SETTINGS_AGENTS.md` 仅在 F.5 排期后适用.
 - Compose: BOM 映射表 `https://developer.android.com/develop/ui/compose/bom`, 2026-08 发布说明 (Compose 1.12, compileSdk 37 / AGP 9.1.1+), 2026-09-09 BOM `2026.09.00`; 互操作 (`ComposeView` / `AndroidView`), `ViewCompositionStrategy`, 语义与 `testTagsAsResourceId`, Compose 编译器插件随 Kotlin 版本发布.
-- 历史议题 _[`issue #84`](http://issues.autojs6.com/84)_.
+- 历史议题 _[`issue #84`](https://github.com/SuperMonster003/AutoJs6/issues/84)_.
 - 许可证: 插件 MPL-2.0 (与宿主一致); Compose / AndroidX Apache-2.0; 宿主 AAR MPL-2.0.
 
 ---
