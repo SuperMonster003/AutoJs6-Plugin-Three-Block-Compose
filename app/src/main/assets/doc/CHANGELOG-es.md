@@ -6,10 +6,12 @@
 
 # v2.0.1
 
-###### 2026/11/21
+###### 2026/12/03
 
 * `Correccion` Problema por el que, con la apariencia siguiendo a AutoJs6 y un idioma o modo oscuro del sistema distintos de los de AutoJs6, las pantallas se mostraban a veces un instante con el idioma y el modo oscuro del sistema (por ejemplo, un destello negro) al abrir una pantalla del complemento o volver a ella, o tras cambiar la apariencia en los ajustes
 * `Correccion` Cuando la apariencia del complemento no coincidía con la del sistema (por ejemplo, un sistema claro con el complemento siguiendo un AutoJs6 oscuro), la pantalla de inicio de un arranque en frío se mostraba primero con el modo del sistema y luego saltaba a la apariencia del complemento. Ahora el complemento comunica su apariencia al sistema, así que en Android 12 y posteriores, desde el segundo inicio después de instalarlo, la pantalla de inicio la usa desde el principio (en Android 11 y anteriores la pantalla de inicio sigue al sistema). Cuando el modo nocturno de AutoJs6 está configurado para seguir al sistema, la pantalla de inicio también cambia con el sistema cuando este pasa entre claro y oscuro, en lugar de conservar el modo anterior al cambio
+* `Mejora` Se reescribieron las instrucciones del Centro de plugins en cinco partes: primeros pasos, funciones principales, uso en scripts, requisitos y preguntas frecuentes
+* `Mejora` Se reemplazaron los enlaces a autojs6.com por sus direcciones en GitHub (el dominio caduca en marzo de 2027)
 
 # v2.0.0
 

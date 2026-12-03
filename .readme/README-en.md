@@ -241,10 +241,12 @@ Milestones, design decisions, and acceptance criteria are tracked in a single ro
 
 #### v2.0.1
 
-_2026/11/21_
+_2026/12/03_
 
 - `Fix` Issue where, with the appearance following AutoJs6 and a system language or dark mode different from AutoJs6, the screens sometimes showed the system language and dark mode for a moment (such as a black flash) when a screen of the plugin opened or was returned to, or after the appearance changed in the settings
 - `Fix` When the plugin appearance differs from the system (for example a light system with the plugin following a dark AutoJs6), the splash screen of a cold start was drawn in the system's night mode and then jumped to the plugin's. The plugin now tells the system its appearance, so on Android 12 and later, from the second start after installation, the splash screen uses it right away (on Android 11 and earlier the splash screen still follows the system). When AutoJs6's night mode is set to follow the system, the splash screen also changes with the system after it switches between light and dark, instead of keeping the night mode from before the switch
+- `Improvement` Rewrote the instructions shown in Plugin Center in five parts: getting started, main features, using it in scripts, requirements and FAQ
+- `Improvement` Updated the links to autojs6.com to their GitHub addresses (the domain expires in March 2027)
 
 #### v2.0.0
 
