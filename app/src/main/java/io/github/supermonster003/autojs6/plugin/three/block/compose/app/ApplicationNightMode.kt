@@ -13,16 +13,19 @@ import org.autojs.plugin.common.api.AutoJs6HostSettingsContract as C
 internal object ApplicationNightModePolicy {
     /**
      * A [UiModeManager] `MODE_NIGHT_*` value, or null to keep the recorded one: following AutoJs6 while its appearance
-     * is not known ([hostDark] null) must not reset the recorded one to the system's unless AutoJs6 is gone for good.
+     * is not known ([host] null) must not reset the recorded one to the system's unless AutoJs6 is gone for good. An
+     * AutoJs6 that follows the system is recorded as automatic (Splash Q4): a recorded dark or light would hide the
+     * system's night mode from the next process.
      */
-    fun mode(darkMode: String, hostDark: Boolean?, hostAbsent: Boolean): Int? = when (darkMode) {
+    fun mode(darkMode: String, host: HostAppearance?, hostAbsent: Boolean): Int? = when (darkMode) {
         AppearancePreferences.DARK -> UiModeManager.MODE_NIGHT_YES
         AppearancePreferences.LIGHT -> UiModeManager.MODE_NIGHT_NO
         AppearancePreferences.FOLLOW_SYSTEM -> UiModeManager.MODE_NIGHT_AUTO
         else -> when {
-            hostDark != null -> if (hostDark) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO
-            hostAbsent -> UiModeManager.MODE_NIGHT_AUTO
-            else -> null
+            host == null -> if (hostAbsent) UiModeManager.MODE_NIGHT_AUTO else null
+            host.followsSystem -> UiModeManager.MODE_NIGHT_AUTO
+            host.dark -> UiModeManager.MODE_NIGHT_YES
+            else -> UiModeManager.MODE_NIGHT_NO
         }
     }
 }
@@ -54,9 +57,9 @@ internal object ApplicationNightModeSync {
     private fun mode(context: Context): Int? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
         val darkMode = AppearancePreferences.read(context).darkMode
-        val hostDark = HostAppearanceReader.cached(context)?.dark
-        val hostAbsent = darkMode == AppearancePreferences.FOLLOW_HOST && hostDark == null && hostAbsent(context)
-        return ApplicationNightModePolicy.mode(darkMode, hostDark, hostAbsent)
+        val host = HostAppearanceReader.cached(context)
+        val hostAbsent = darkMode == AppearancePreferences.FOLLOW_HOST && host == null && hostAbsent(context)
+        return ApplicationNightModePolicy.mode(darkMode, host, hostAbsent)
     }
 
     /** AutoJs6 is not installed or is disabled; any other failure counts as present. */

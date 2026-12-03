@@ -18,10 +18,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The night mode recorded with the system on API 31+ (3-Stone AI D224). Each case saves an appearance, opens the
+ * The night mode recorded with the system on API 31+ (3-Stone AI D224, Splash Q4). Each case saves an appearance, opens the
  * settings screen and checks the mode this process recorded and the night mode the screen is drawn with; the appearance
- * is put back afterwards. [choosingToFollowTheSystemInTheSettingsDrawsTheSystem] matters in a process that started under
- * a recorded mode differing from the system: run `-e held DARK|LIGHT -e class ...#hold` before it, in its own process.
+ * is put back afterwards. [choosingToFollowTheSystemInTheSettingsDrawsTheSystem] and
+ * [aHostThatBeginsToFollowTheSystemDrawsTheSystem] matter in a process that started under a recorded mode differing
+ * from the system: run `-e held DARK|LIGHT -e class ...#hold` before each, in its own process. AutoJs6 is stood for by
+ * [HostAppearanceReader.reader] where a case needs a given host.
  */
 @RunWith(AndroidJUnit4::class)
 class ApplicationNightModeDeviceTest {
@@ -31,16 +33,19 @@ class ApplicationNightModeDeviceTest {
     private val held = InstrumentationRegistry.getArguments().getString("held")
     private lateinit var before: AppearancePreferences
     private var hostBefore: HostAppearance? = null
+    private var readerBefore: ((Context) -> HostAppearance?)? = null
 
     @Before
     fun remember() {
         assumeTrue("UiModeManager.setApplicationNightMode needs API 31", Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
         before = AppearancePreferences.read(context)
         hostBefore = HostAppearanceReader.cached(context)
+        readerBefore = HostAppearanceReader.reader
     }
 
     @After
     fun restore() {
+        readerBefore?.let { HostAppearanceReader.reader = it }
         if (!::before.isInitialized || held != null) return
         HostAppearanceReader.accept(context, hostBefore)
         before.save(context)
@@ -64,30 +69,41 @@ class ApplicationNightModeDeviceTest {
     }
 
     @Test
-    fun followingAutoJs6RecordsItsAppearance() {
+    fun followingAutoJs6RecordsItsAppearanceAndKeepsItWhileItIsNotReadable() {
         assumeTrue(held == null)
-        val host = HostAppearanceReader.read(context)
-        assumeTrue("AutoJs6 must be installed and expose its settings", host != null)
-        HostAppearanceReader.accept(context, host)
         save(AppearancePreferences.FOLLOW_HOST)
-        val dark = checkNotNull(host).dark
-        assertEquals(dark, openSettings())
-        assertEquals(if (dark) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO, ApplicationNightModeSync.appliedForTest)
+        follow(host(dark = true))
+        assertEquals(true, openSettings())
+        assertEquals(UiModeManager.MODE_NIGHT_YES, ApplicationNightModeSync.appliedForTest)
+        if (hostInstalled()) {
+            // An AutoJs6 that does not answer for now keeps the recorded mode.
+            follow(null)
+            openSettings()
+            assertEquals(UiModeManager.MODE_NIGHT_YES, ApplicationNightModeSync.appliedForTest)
+        }
+        follow(host(dark = false))
+        assertEquals(false, openSettings())
+        assertEquals(UiModeManager.MODE_NIGHT_NO, ApplicationNightModeSync.appliedForTest)
+        // An AutoJs6 that follows the system (Splash Q4).
+        follow(host(systemNight(), followsSystem = true))
+        assertSystem(openSettings())
+        assertEquals(UiModeManager.MODE_NIGHT_AUTO, ApplicationNightModeSync.appliedForTest)
+        assertEquals(true, HostAppearanceReader.cached(context)?.followsSystem)
     }
 
     @Test
     fun aHostThatChangedSinceTheLastReadIsFollowed() {
         assumeTrue(held == null)
-        val host = HostAppearanceReader.read(context)
-        assumeTrue("AutoJs6 must be installed and expose its settings", host != null)
-        save(AppearancePreferences.FOLLOW_SYSTEM)
-        openSettings()
-        // The copy of an earlier process: the screen starts from it and follows the host once it is read again.
-        //
-        HostAppearanceReader.accept(context, checkNotNull(host).copy(dark = !host.dark))
-        save(AppearancePreferences.FOLLOW_HOST)
-        assertEquals(host.dark, openSettings())
-        assertEquals(if (host.dark) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO, ApplicationNightModeSync.appliedForTest)
+        listOf(true, false).forEach { dark ->
+            save(AppearancePreferences.FOLLOW_SYSTEM)
+            openSettings()
+            // The copy of an earlier process: the screen starts from it and follows the host once it is read again.
+            HostAppearanceReader.reader = { host(dark) }
+            HostAppearanceReader.accept(context, host(!dark))
+            save(AppearancePreferences.FOLLOW_HOST)
+            assertEquals(dark, openSettings())
+            assertEquals(if (dark) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO, ApplicationNightModeSync.appliedForTest)
+        }
     }
 
     @Test
@@ -96,6 +112,17 @@ class ApplicationNightModeDeviceTest {
         // Starts as the process was left by hold(): drawn in the recorded mode.
         //
         val dark = openSettings { it.applyAppearanceChangeTo(AppearancePreferences.FOLLOW_SYSTEM) }
+        assertSystem(dark)
+        assertEquals(UiModeManager.MODE_NIGHT_AUTO, ApplicationNightModeSync.appliedForTest)
+        assertFalse(ApplicationNightModeSync.pending(context))
+    }
+
+    @Test
+    fun aHostThatBeginsToFollowTheSystemDrawsTheSystem() {
+        assumeTrue(held == null)
+        // Starts as the process was left by hold(); AutoJs6 follows the system and the screen begins to follow AutoJs6.
+        HostAppearanceReader.reader = { host(systemNight(), followsSystem = true) }
+        val dark = openSettings { it.applyAppearanceChangeTo(AppearancePreferences.FOLLOW_HOST) }
         assertSystem(dark)
         assertEquals(UiModeManager.MODE_NIGHT_AUTO, ApplicationNightModeSync.appliedForTest)
         assertFalse(ApplicationNightModeSync.pending(context))
@@ -112,6 +139,21 @@ class ApplicationNightModeDeviceTest {
     private fun save(darkMode: String) {
         AppearancePreferences.read(context).copy(darkMode = darkMode).save(context)
     }
+
+    /** Stands for AutoJs6 from now on and accepts [host] as if just read. */
+    private fun follow(host: HostAppearance?) {
+        HostAppearanceReader.reader = { host }
+        HostAppearanceReader.accept(context, host)
+    }
+
+    private fun host(dark: Boolean, followsSystem: Boolean = false) =
+        (hostBefore ?: HostAppearance("en-US", false, -0x1000000, -0x1000000)).copy(dark = dark, followsSystem = followsSystem)
+
+    /** What an AutoJs6 that follows the system reports as its night mode. */
+    private fun systemNight() = context.getSystemService(UiModeManager::class.java).nightMode == UiModeManager.MODE_NIGHT_YES
+
+    private fun hostInstalled() =
+        runCatching { context.packageManager.getApplicationInfo("org.autojs.autojs6", 0).enabled }.getOrDefault(false)
 
     private fun assertSystem(dark: Boolean) {
         // Automatic schedules depend on the time of day; only the fixed system modes are compared.

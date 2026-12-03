@@ -31,4 +31,26 @@ class HostAppearanceStoreTest {
             assertNull(tag, HostAppearanceReader.fromStored(complete + ("language" to tag)))
         }
     }
+
+    @Test
+    fun `the policy of an AutoJs6 that follows the system survives the copy`() {
+        val following = HostAppearance("zh-Hans-CN", true, -0x2153, -0x10000, followsSystem = true)
+        assertEquals(following, HostAppearanceReader.fromStored(complete + mapOf("dark" to true, "followsSystem" to true)))
+        val fixed = HostAppearance("zh-Hans-CN", false, -0x2153, -0x10000)
+        assertEquals("not following", fixed, HostAppearanceReader.fromStored(complete + ("followsSystem" to false)))
+        assertEquals("a copy stored before the policy", fixed, HostAppearanceReader.fromStored(complete))
+        assertEquals("a malformed policy", fixed, HostAppearanceReader.fromStored(complete + ("followsSystem" to "true")))
+    }
+
+    @Test
+    fun `a new process takes the system's night mode for an AutoJs6 that follows the system`() {
+        listOf(false, true).forEach { system ->
+            listOf(false, true).forEach { stored ->
+                val following = HostAppearance("en", stored, -0x2153, -0x10000, followsSystem = true)
+                assertEquals(following.copy(dark = system), following.atProcessStart { system })
+                val fixed = HostAppearance("en", stored, -0x2153, -0x10000)
+                assertEquals(fixed, fixed.atProcessStart { system })
+            }
+        }
+    }
 }
