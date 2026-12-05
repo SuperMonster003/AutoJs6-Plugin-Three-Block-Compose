@@ -54,7 +54,7 @@
 
 ### 2.2 Rhino 分支的 E4X 行为 (已验证)
 
-以 `C:/Users/wu2du/.jdks/openjdk-25.0.2` 运行宿主 `libs/org-mozilla-rhino-2_0_0-SNAPSHOT.jar` 的 shell:
+以 `~/.jdks/openjdk-25.0.2` 运行宿主 `libs/org-mozilla-rhino-2_0_0-SNAPSHOT.jar` 的 shell:
 
 ```js
 var msg = "hello";
